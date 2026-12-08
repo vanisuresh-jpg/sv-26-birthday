@@ -1,0 +1,1611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f4ef">
+<title>A Little Birthday Surprise ♡</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Elegant typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+ rel="stylesheet">
+
+<script>
+tailwind.config = {
+ theme: {
+  extend: {
+   colors: {
+    cream: '#f8f4ef',
+    blush: '#ead4d0',
+    rose: '#bd817d',
+    ink: '#37322f',
+    muted: '#8c827c',
+    sage: '#dce5da',
+    gold: '#d4b77b'
+   },
+   fontFamily: {
+    serif: ['Playfair Display', 'serif'],
+    sans: ['DM Sans', 'sans-serif']
+   }
+  }
+ }
+}
+</script>
+
+<style>
+:root {
+ --cream: #f8f4ef;
+ --ink: #37322f;
+ --rose: #bd817d;
+ --blush: #ead4d0;
+ --muted: #8c827c;
+}
+
+* { box-sizing: border-box; }
+
+html {
+ scroll-behavior: smooth;
+ background: var(--cream);
+}
+
+body {
+ margin: 0;
+ background: var(--cream);
+ color: var(--ink);
+ font-family: 'DM Sans', sans-serif;
+ overflow-x: hidden;
+}
+
+body.locked {
+ overflow: hidden;
+}
+
+h1,h2,h3 {
+ font-family: 'Playfair Display', serif;
+}
+
+button,input {
+ font: inherit;
+}
+
+button {
+ -webkit-tap-highlight-color: transparent;
+}
+
+.section {
+ min-height: 100svh;
+ position: relative;
+ padding: 90px 22px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+}
+
+.eyebrow {
+ font-size: 10px;
+ letter-spacing: 3px;
+ text-transform: uppercase;
+ color: var(--muted);
+ font-weight: 600;
+}
+
+.serif-italic { font-family: 'Playfair Display',serif; font-style:italic; }
+
+.primary-btn {
+ background: var(--ink);
+ color: white;
+ border-radius: 50px;
+ padding: 15px 30px;
+ transition: .3s ease;
+ font-size: 12px;
+ letter-spacing: 1.5px;
+ text-transform: uppercase;
+ cursor: pointer;
+}
+
+.primary-btn:hover {
+ background: var(--rose);
+ transform: translateY(-2px);
+}
+
+.primary-btn:disabled {
+ opacity: .4;
+ cursor: not-allowed;
+}
+
+.secondary-btn {
+ border: 1px solid #d8cec6;
+ border-radius: 50px;
+ padding: 12px 24px;
+ font-size: 11px;
+ letter-spacing: 1px;
+ text-transform: uppercase;
+ transition: .3s;
+}
+
+.secondary-btn:hover { background: white; }
+
+.divider {
+ width: 42px;
+ height: 1px;
+ background: var(--rose);
+ margin: 25px auto;
+}
+
+/* HERO */
+
+#hero {
+ min-height: 100svh;
+ background:
+ radial-gradient(ellipse at 50% 42%, #fffaf7 0%, transparent 68%),
+ var(--cream);
+}
+
+.hero-title {
+ font-size: clamp(55px, 12vw, 105px);
+ line-height: 1.05;
+ font-weight: 400;
+ letter-spacing: -3px;
+}
+
+.hero-heart {
+ color: var(--rose);
+ display: inline-block;
+ animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+ 0%,100% { transform:scale(1); }
+ 50% { transform:scale(1.15); }
+}
+
+#particle-container {
+ position: fixed;
+ inset: 0;
+ pointer-events: none;
+ z-index: 100;
+ overflow: hidden;
+}
+
+.particle {
+ position: absolute;
+ top: -50px;
+ animation: fall linear forwards;
+ will-change: transform, opacity;
+}
+
+@keyframes fall {
+ 0% { transform:translate3d(0,-10vh,0) rotate(0deg); opacity:0; }
+ 10% { opacity:1; }
+ 85% { opacity:1; }
+ 100% { transform:translate3d(var(--drift),110vh,0) rotate(var(--rotation)); opacity:0; }
+}
+
+.countdown-box {
+ display: flex;
+ justify-content: center;
+ gap: clamp(12px,4vw,30px);
+ margin-top: 32px;
+}
+
+.countdown-unit { min-width: 48px; }
+
+.countdown-number {
+ font-family: 'Playfair Display',serif;
+ font-size: clamp(25px,6vw,40px);
+}
+
+.countdown-label {
+ color: var(--muted);
+ font-size: 9px;
+ letter-spacing: 1.5px;
+ text-transform: uppercase;
+}
+
+/* CONNECTIONS */
+
+.connections-grid {
+ display: grid;
+ grid-template-columns: repeat(4,minmax(0,1fr));
+ gap: 8px;
+ width: 100%;
+ max-width: 550px;
+ margin: 32px auto 20px;
+}
+
+.tile {
+ min-height: 83px;
+ padding: 7px 3px;
+ border-radius: 9px;
+ background: #e9e3dc;
+ color: #514943;
+ font-size: clamp(9px,2.5vw,13px);
+ font-weight: 600;
+ text-align: center;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ transition: .2s ease;
+ border: 2px solid transparent;
+ overflow-wrap: anywhere;
+ touch-action: manipulation;
+}
+
+.tile:hover:not(.solved) { background: #ddd3ca; }
+
+.tile.selected {
+ background: #d5c2b8;
+ border-color: var(--rose);
+ transform: scale(.97);
+}
+
+.tile.solved {
+ cursor: default;
+ color: #3d4b3c;
+ background: #dce5da;
+ border-color: transparent;
+}
+
+.tile.wrong { animation: shake .35s; }
+
+@keyframes shake {
+ 0%,100% { transform:translateX(0); }
+ 25% { transform:translateX(-5px); }
+ 75% { transform:translateX(5px); }
+}
+
+.group-result {
+ width: 100%;
+ max-width: 550px;
+ padding: 13px;
+ border-radius: 10px;
+ margin: 7px auto;
+ text-align: center;
+ font-size: 12px;
+ background: #dce5da;
+ color: #405441;
+}
+
+.guess-counter {
+ font-size: 11px;
+ color: var(--muted);
+ letter-spacing: 1px;
+}
+
+/* MODAL */
+
+.modal-backdrop {
+ position: fixed;
+ inset: 0;
+ z-index: 200;
+ background: rgba(34,29,26,.65);
+ backdrop-filter: blur(5px);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ padding: 20px;
+ opacity: 0;
+ visibility: hidden;
+ transition: .3s;
+}
+
+.modal-backdrop.open {
+ opacity: 1;
+ visibility: visible;
+}
+
+.modal-content {
+ background: var(--cream);
+ border-radius: 16px;
+ padding: 32px 24px;
+ width: 100%;
+ max-width: 440px;
+ text-align: center;
+ transform: translateY(20px);
+ transition: .35s;
+ max-height: 90svh;
+ overflow-y: auto;
+}
+
+.modal-backdrop.open .modal-content {
+ transform: translateY(0);
+}
+
+.photo-placeholder {
+ background: #e9ded6;
+ aspect-ratio: 4/3;
+ border-radius: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ color: var(--muted);
+ font-size: 12px;
+}
+
+.photo-placeholder img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+audio { width:100%; margin-top:12px; }
+
+/* LEVEL COMPLETE */
+
+.complete-banner {
+ opacity:0;
+ transform:translateY(15px);
+ transition:.6s;
+ pointer-events:none;
+}
+
+.complete-banner.visible {
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* KRILLION */
+
+.guess-input {
+ width:100%;
+ border:1px solid #d9cec6;
+ background:#fffaf7;
+ border-radius:8px;
+ padding:16px;
+ outline:none;
+ text-align:center;
+ transition:.2s;
+}
+
+.guess-input:focus { border-color:var(--rose); }
+
+#guess-feedback {
+ min-height:30px;
+ font-size:12px;
+ margin-top:14px;
+}
+
+/* SCRATCH CARDS */
+
+.scratch-grid {
+ display:grid;
+ grid-template-columns:1fr;
+ gap:22px;
+ width:100%;
+ max-width:780px;
+ margin-top:35px;
+}
+
+.scratch-card {
+ position:relative;
+ height:230px;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 8px 25px rgba(60,40,30,.08);
+ background:#fffaf6;
+}
+
+.prize-content {
+ position:absolute;
+ inset:0;
+ padding:24px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ radial-gradient(circle at top right,#f4e5db,transparent 70%),
+ #fffaf6;
+}
+
+.prize-number {
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--rose);
+ text-transform:uppercase;
+}
+
+.prize-title {
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ margin:12px 0;
+}
+
+.prize-desc {
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
+ max-width:270px;
+}
+
+.scratch-canvas {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ touch-action:none;
+ cursor:crosshair;
+}
+
+.scratch-hint {
+ position:absolute;
+ bottom:12px;
+ left:0;
+ right:0;
+ z-index:3;
+ text-align:center;
+ font-size:9px;
+ color:#766d66;
+ letter-spacing:2px;
+ pointer-events:none;
+ mix-blend-mode:multiply;
+}
+
+/* TIMELINE */
+
+.timeline {
+ width:100%;
+ max-width:700px;
+ position:relative;
+ margin:55px auto;
+}
+
+.timeline::before {
+ content:'';
+ position:absolute;
+ left:14px;
+ top:0;
+ bottom:0;
+ width:1px;
+ background:#d7b8ad;
+}
+
+.timeline-item {
+ position:relative;
+ padding-left:45px;
+ margin-bottom:65px;
+ opacity:0;
+ transform:translateY(30px);
+ transition:opacity .8s,transform .8s;
+}
+
+.timeline-item.visible {
+ opacity:1;
+ transform:translateY(0);
+}
+
+.timeline-dot {
+ position:absolute;
+ left:8px;
+ top:5px;
+ width:13px;
+ height:13px;
+ border-radius:50%;
+ background:var(--rose);
+ border:3px solid var(--cream);
+ box-shadow:0 0 0 1px var(--rose);
+}
+
+.timeline-date {
+ color:var(--rose);
+ text-transform:uppercase;
+ letter-spacing:2px;
+ font-size:10px;
+ font-weight:600;
+}
+
+.timeline-title {
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ margin:8px 0;
+}
+
+.timeline-note {
+ color:#756c65;
+ font-family:'Playfair Display',serif;
+ font-size:15px;
+ font-style:italic;
+ line-height:1.8;
+}
+
+.timeline-photo {
+ width:100%;
+ max-height:290px;
+ aspect-ratio:16/10;
+ object-fit:cover;
+ border-radius:10px;
+ margin-top:17px;
+ background:#e9ded6;
+}
+
+footer {
+ padding:70px 20px;
+ text-align:center;
+ background:#f0e8e2;
+}
+
+@media(min-width:650px) {
+ .section { padding:110px 35px; }
+ .scratch-grid { grid-template-columns:repeat(2,1fr); }
+ .timeline::before { left:50%; }
+ .timeline-item { width:50%; padding:0 45px 0 0; }
+ .timeline-item:nth-child(even) {
+  margin-left:50%;
+  padding:0 0 0 45px;
+ }
+ .timeline-item .timeline-dot { left:auto; right:-7px; }
+ .timeline-item:nth-child(even) .timeline-dot {
+  left:-7px; right:auto;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particle-container"></div>
+
+<!-- ==================================================
+ SECTION 1: HERO
+================================================== -->
+
+<section id="hero" class="section text-center">
+
+ <div class="eyebrow mb-7">A little something, just for you</div>
+
+ <h1 class="hero-title">
+  Happy<br>
+  <span class="serif-italic" style="color:var(--rose)">Birthday</span>
+  <span class="hero-heart">♡</span>
+ </h1>
+
+ <p class="mt-6 text-sm text-stone-500 max-w-xs leading-7">
+  Another year of you. Another year of being ridiculously lucky to love you.
+ </p>
+
+ <button id="birthday-btn" class="primary-btn mt-9">
+  <i class="fa-solid fa-heart mr-2"></i>
+  Make a wish
+ </button>
+
+ <div class="divider mt-12"></div>
+
+ <p class="eyebrow">Until we're together again</p>
+
+ <div class="countdown-box">
+  <div class="countdown-unit">
+   <div id="days" class="countdown-number">00</div>
+   <div class="countdown-label">Days</div>
+  </div>
+  <div class="countdown-unit">
+   <div id="hours" class="countdown-number">00</div>
+   <div class="countdown-label">Hours</div>
+  </div>
+  <div class="countdown-unit">
+   <div id="minutes" class="countdown-number">00</div>
+   <div class="countdown-label">Minutes</div>
+  </div>
+  <div class="countdown-unit">
+   <div id="seconds" class="countdown-number">00</div>
+   <div class="countdown-label">Seconds</div>
+  </div>
+ </div>
+
+ <p class="text-xs text-stone-400 mt-5 italic">
+  Countdown to giving you the biggest in-person birthday hug.
+ </p>
+
+ <div class="absolute bottom-7 text-stone-400 text-xs">
+  <i class="fa-solid fa-chevron-down animate-bounce"></i>
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+ SECTION 2: CONNECTIONS GAME
+================================================== -->
+
+<section id="connections" class="section">
+
+ <div class="max-w-xl w-full text-center">
+
+  <div class="eyebrow">A little test of how well you know us</div>
+
+  <h2 class="text-4xl mt-4">It's all connected.</h2>
+
+  <p class="text-sm text-stone-500 mt-4 leading-7">
+   Four groups. Four shared memories. Find the things that belong together.
+  </p>
+
+  <div class="flex justify-between items-center mt-8">
+   <span class="eyebrow">Find four matching groups</span>
+   <span class="guess-counter" id="mistakes">Mistakes: 0 / 4</span>
+  </div>
+
+  <div id="connections-grid" class="connections-grid"></div>
+
+  <div class="flex justify-center gap-3">
+   <button id="shuffle-btn" class="secondary-btn">
+    <i class="fa-solid fa-shuffle mr-2"></i>Shuffle
+   </button>
+   <button id="deselect-btn" class="secondary-btn">
+    Deselect
+   </button>
+   <button id="submit-group" class="primary-btn" disabled>
+    Submit
+   </button>
+  </div>
+
+  <div id="solved-groups" class="mt-5"></div>
+
+  <div id="level-one-complete" class="complete-banner mt-9">
+   <div class="divider"></div>
+   <p class="eyebrow">You know us pretty well</p>
+   <h3 class="text-3xl mt-3">Level 1 Complete!</h3>
+   <p class="text-sm text-stone-500 mt-3">
+    Four memories, one very lucky relationship.
+   </p>
+   <button id="unlock-two" class="primary-btn mt-6">
+    On to the next one <i class="fa-solid fa-arrow-right ml-2"></i>
+   </button>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- ==================================================
+ SECTION 3: KRILLION GAME
+================================================== -->
+
+<section id="krillion" class="section">
+
+ <div class="max-w-md w-full text-center">
+
+  <div class="eyebrow">The final test</div>
+
+  <h2 class="text-4xl mt-4">One more thing...</h2>
+
+  <p class="text-sm text-stone-500 mt-5 leading-7">
+   If you've been paying attention, this should be easy.
+  </p>
+
+  <div class="bg-white/70 border border-stone-200 rounded-2xl p-8 mt-9">
+
+   <div class="text-rose text-3xl mb-5">
+    <i class="fa-regular fa-lightbulb"></i>
+   </div>
+
+   <p class="eyebrow">Your clue</p>
+
+   <h3 id="krillion-clue" class="text-xl leading-relaxed mt-4">
+    What is the one word that perfectly describes our favourite shared memory?
+   </h3>
+
+   <div class="mt-8">
+    <input
+     id="krillion-input"
+     class="guess-input"
+     type="text"
+     placeholder="Type your answer..."
+     autocomplete="off"
+     maxlength="60"
+    >
+
+    <button id="krillion-submit" class="primary-btn w-full mt-4">
+     Submit guess
+    </button>
+
+    <p id="guess-feedback"></p>
+   </div>
+
+  </div>
+
+  <div id="krillion-success" class="complete-banner mt-9">
+   <div class="text-4xl text-rose">♡</div>
+   <h3 class="text-3xl mt-4">You did it!</h3>
+   <p class="text-sm text-stone-500 mt-3 leading-7">
+    No more tests. Just surprises, presents, and a whole lot of love.
+   </p>
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+ SECTION 4: SCRATCH-OFF GIFT VAULT
+================================================== -->
+
+<section id="gifts" class="section">
+
+ <div class="max-w-4xl w-full text-center">
+
+  <div class="eyebrow">A few things waiting for you</div>
+
+  <h2 class="text-4xl mt-4">The birthday vault.</h2>
+
+  <p class="text-sm text-stone-500 mt-5 leading-7">
+   Three little surprises. Scratch away to see what you've won.
+  </p>
+
+  <div id="scratch-grid" class="scratch-grid"></div>
+
+  <p class="text-xs text-stone-400 mt-8 italic">
+   Scratch with your finger or mouse to reveal your prizes.
+  </p>
+
+ </div>
+
+</section>
+
+
+<!-- ==================================================
+ SECTION 5: MEMORY LANE
+================================================== -->
+
+<section id="memories" class="section !block !pt-24 !pb-10">
+
+ <div class="max-w-3xl mx-auto text-center">
+
+  <div class="eyebrow">A story I never want to stop telling</div>
+
+  <h2 class="text-5xl mt-5">Us, in moments.</h2>
+
+  <p class="text-sm text-stone-500 mt-5 leading-7 max-w-md mx-auto">
+   Two years, a thousand memories, and somehow still my favourite person.
+  </p>
+
+  <div id="timeline" class="timeline text-left"></div>
+
+ </div>
+
+</section>
+
+
+<footer>
+ <div class="text-rose text-3xl mb-5">♡</div>
+ <h2 class="text-3xl">Happy Birthday, my love.</h2>
+ <p class="text-sm text-stone-500 mt-4 leading-7">
+  Wherever we are in the world,<br>
+  a little piece of me is always with you.
+ </p>
+ <div class="divider"></div>
+ <p class="eyebrow">Made with all my love, just for you.</p>
+ <p class="text-xs text-stone-400 mt-5">♡ Forever yours ♡</p>
+</footer>
+
+
+<!-- ==================================================
+ CONNECTIONS MODAL
+================================================== -->
+
+<div id="memory-modal" class="modal-backdrop">
+ <div class="modal-content">
+
+  <div class="text-rose text-3xl mb-4">♡</div>
+
+  <p id="modal-category" class="eyebrow">A little memory</p>
+
+  <h3 id="modal-title" class="text-3xl mt-3">
+   Remember this?
+  </h3>
+
+  <p id="modal-note" class="text-sm text-stone-500 mt-5 leading-7">
+   A little note for you.
+  </p>
+
+  <div id="modal-photo" class="photo-placeholder mt-6">
+   <span><i class="fa-regular fa-image mr-2"></i>Our photo goes here</span>
+  </div>
+
+  <div id="modal-audio-container" class="mt-5 hidden">
+   <p class="eyebrow mb-2">A little message for you</p>
+   <audio id="modal-audio" controls></audio>
+  </div>
+
+  <button id="close-modal" class="primary-btn mt-7 w-full">
+   I love you too ♡
+  </button>
+
+ </div>
+</div>
+
+
+<script>
+
+/* ==========================================================
+  PERSONALISATION CONFIGURATION
+
+  Change everything in this section to your own details.
+========================================================== */
+
+const CONFIG = {
+
+ // Countdown target (local time in the browser)
+ birthdayTarget: '2027-01-10T00:00:00',
+
+ // CONNECTIONS GAME
+ //
+ // Every group must have exactly four words.
+ // Keep each group logically distinct.
+ // You can change the words, titles, and notes freely.
+
+ categories: [
+
+  {
+   name: "Places We've Been",
+   words: ["Bali", "Paris", "Hoi An", "London"],
+   title: "Our little adventures",
+   note: "Every place is better when I'm exploring it with you. Here's to a hundred more adventures, and to all the places still waiting for us.",
+   photo: "", // PASTE PHOTO URL HERE
+   audio: ""  // OPTIONAL: PASTE VOICE NOTE URL HERE
+  },
+
+  {
+   name: "Our Inside Jokes",
+   words: ["Krillion", "Penguin", "Pancake", "Banana"],
+   title: "Only we would understand",
+   note: "Somehow the most ridiculous things become the best memories. I wouldn't trade our weird little world for anything.",
+   photo: "",
+   audio: ""
+  },
+
+  {
+   name: "Favourite Foods",
+   words: ["Pizza", "Sushi", "Pasta", "Mango"],
+   title: "A table for two",
+   note: "I love all the little things we get to share, especially the meals that turn into hours of talking.",
+   photo: "",
+   audio: ""
+  },
+
+  {
+   name: "Sappy Nicknames",
+   words: ["Bubba", "Baby", "Lovebug", "Sunshine"],
+   title: "My favourite human",
+   note: "I don't think there will ever be enough words to explain how much you mean to me. But I'll spend forever trying.",
+   photo: "",
+   audio: ""
+  }
+
+ ],
+
+ // KRILLION GAME
+ krillion: {
+  clue: "What is the one ridiculous word we invented that has somehow become part of our vocabulary?",
+  answer: "krillion",
+  successMessage: "Of course you knew. You were there when it all started!"
+ },
+
+ // SCRATCH CARDS
+ gifts: [
+  {
+   number: "Prize 01",
+   title: "One Flight Ticket",
+   description: "One plane ticket to come see me. The destination? Wherever I am.",
+   footer: "Redeemable for one very long hug."
+  },
+  {
+   number: "Prize 02",
+   title: "A Fancy Dinner Date",
+   description: "One beautiful dinner date, completely on me. Dress up, show up, and let me spoil you.",
+   footer: "Good food. Better company."
+  },
+  {
+   number: "Prize 03",
+   title: "Unlimited Hugs",
+   description: "An unlimited supply of hugs, kisses, and forehead kisses. No expiry date.",
+   footer: "Redeemable in person. Obviously."
+  }
+ ],
+
+ // TIMELINE
+ // Write the newest event FIRST and oldest LAST.
+ // This is deliberately reverse chronological.
+
+ timeline: [
+  {
+   date: "January 10, 2027",
+   title: "Your birthday, today",
+   note: "Another year of you. I wish I could be there to wake you up, make a fuss over you, and remind you just how loved you are.",
+   photo: "" // PHOTO URL
+  },
+  {
+   date: "December 2026",
+   title: "One more adventure",
+   note: "Another memory added to our ever-growing collection. Even the ordinary moments become extraordinary with you.",
+   photo: ""
+  },
+  {
+   date: "Summer 2026",
+   title: "The little things",
+   note: "The conversations that went on for hours, the laughter, the silly jokes. The things I miss the most.",
+   photo: ""
+  },
+  {
+   date: "January 2026",
+   title: "One year of us",
+   note: "A whole year. Somehow it feels like yesterday and forever at the same time.",
+   photo: ""
+  },
+  {
+   date: "December 2025",
+   title: "A favourite memory",
+   note: "I wish I could bottle up moments like these and keep them forever.",
+   photo: ""
+  },
+  {
+   date: "January 2025",
+   title: "The beginning of everything",
+   note: "Two years ago, I had absolutely no idea that meeting you would become one of my favourite things in the world.",
+   photo: ""
+  }
+ ]
+
+};
+
+
+/* ==========================================================
+  SCROLL LOCK MANAGEMENT
+========================================================== */
+
+const sections = {
+ hero: document.getElementById('hero'),
+ connections: document.getElementById('connections'),
+ krillion: document.getElementById('krillion'),
+ gifts: document.getElementById('gifts'),
+ memories: document.getElementById('memories')
+};
+
+let scrollUnlocked = false;
+let currentUnlockedSection = 'connections';
+
+function lockScroll() {
+ scrollUnlocked = false;
+ document.body.classList.add('locked');
+}
+
+function unlockScroll() {
+ scrollUnlocked = true;
+ document.body.classList.remove('locked');
+}
+
+function goToSection(id) {
+ const element = document.getElementById(id);
+ if (!element) return;
+
+ element.scrollIntoView({
+  behavior: 'smooth',
+  block: 'start'
+ });
+}
+
+// Lock the page initially at the first game.
+lockScroll();
+
+// Permit natural scrolling within a game or modal,
+// but block attempts to scroll past the current milestone.
+window.addEventListener('wheel', (e) => {
+ if (!scrollUnlocked && !document.getElementById('memory-modal').classList.contains('open')) {
+  const current = sections[currentUnlockedSection];
+  if (!current) return;
+
+  const next = e.deltaY > 0;
+  const currentBottom = current.getBoundingClientRect().bottom;
+  const currentTop = current.getBoundingClientRect().top;
+
+  if (next && currentBottom <= window.innerHeight + 5) {
+   e.preventDefault();
+  }
+
+  if (!next && currentTop >= -5 && currentUnlockedSection === 'connections') {
+   // Let the user return to the hero.
+  }
+ }
+}, { passive:false });
+
+window.addEventListener('keydown', (e) => {
+ if (scrollUnlocked) return;
+
+ const forbidden = ['ArrowDown','PageDown',' '];
+ if (forbidden.includes(e.key)) {
+  // Only block when the current section has reached its bottom.
+  const current = sections[currentUnlockedSection];
+  if (current && current.getBoundingClientRect().bottom <= window.innerHeight + 5) {
+   e.preventDefault();
+  }
+ }
+});
+
+// The page uses scroll locking rather than hiding future sections,
+// so the user can see that more content is waiting.
+
+
+/* ==========================================================
+  HERO: PARTICLES
+========================================================== */
+
+const particleContainer = document.getElementById('particle-container');
+
+const particles = ['♡','♥','💕','💗','🎈','✨','💌','🎉','🤍','🌸'];
+
+document.getElementById('birthday-btn').addEventListener('click', () => {
+
+ for (let i=0; i<170; i++) {
+
+  setTimeout(() => {
+
+   const particle = document.createElement('div');
+   particle.className = 'particle';
+   particle.textContent = particles[
+    Math.floor(Math.random()*particles.length)
+   ];
+
+   particle.style.left = Math.random()*100 + 'vw';
+   particle.style.fontSize = (14 + Math.random()*27) + 'px';
+   particle.style.animationDuration = (3 + Math.random()*5) + 's';
+   particle.style.setProperty('--drift', (Math.random()*250-125)+'px');
+   particle.style.setProperty('--rotation', (Math.random()*720-360)+'deg');
+
+   particleContainer.appendChild(particle);
+
+   setTimeout(() => particle.remove(), 9000);
+
+  }, i*12);
+
+ }
+
+ const btn = document.getElementById('birthday-btn');
+ btn.innerHTML = '<i class="fa-solid fa-heart mr-2"></i> Made with love';
+
+});
+
+
+/* ==========================================================
+  HERO: COUNTDOWN
+========================================================== */
+
+function updateCountdown() {
+
+ const target = new Date(CONFIG.birthdayTarget).getTime();
+ const now = Date.now();
+ const difference = target-now;
+
+ if (difference <= 0) {
+  ['days','hours','minutes','seconds'].forEach(id => {
+   document.getElementById(id).textContent = '00';
+  });
+  return;
+ }
+
+ const days = Math.floor(difference/(1000*60*60*24));
+ const hours = Math.floor((difference/(1000*60*60))%24);
+ const minutes = Math.floor((difference/(1000*60))%60);
+ const seconds = Math.floor((difference/1000)%60);
+
+ document.getElementById('days').textContent = String(days).padStart(2,'0');
+ document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+ document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+ document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+
+/* ==========================================================
+  CONNECTIONS GAME
+========================================================== */
+
+let allTiles = [];
+let selectedTiles = [];
+let solvedCategories = [];
+let mistakes = 0;
+const MAX_MISTAKES = 4;
+
+const grid = document.getElementById('connections-grid');
+const submitGroup = document.getElementById('submit-group');
+
+function initializeConnections() {
+
+ allTiles = [];
+
+ CONFIG.categories.forEach((category,index) => {
+
+  category.words.forEach(word => {
+   allTiles.push({
+    word,
+    categoryIndex:index,
+    solved:false
+   });
+  });
+
+ });
+
+ shuffleArray(allTiles);
+ renderTiles();
+}
+
+function shuffleArray(array) {
+ for(let i=array.length-1;i>0;i--) {
+  const j=Math.floor(Math.random()*(i+1));
+  [array[i],array[j]]=[array[j],array[i]];
+ }
+ return array;
+}
+
+function renderTiles() {
+
+ grid.innerHTML='';
+
+ allTiles.forEach((tile,index) => {
+
+  const button = document.createElement('button');
+  button.className='tile';
+  button.textContent=tile.word;
+
+  if(tile.solved) {
+   button.classList.add('solved');
+   button.disabled=true;
+  }
+
+  if(selectedTiles.includes(index)) {
+   button.classList.add('selected');
+  }
+
+  button.addEventListener('click',()=>toggleTile(index));
+
+  grid.appendChild(button);
+
+ });
+
+ submitGroup.disabled=selectedTiles.length!==4;
+}
+
+function toggleTile(index) {
+
+ const tile=allTiles[index];
+
+ if(tile.solved) return;
+
+ if(selectedTiles.includes(index)) {
+  selectedTiles=selectedTiles.filter(i=>i!==index);
+ } else if(selectedTiles.length<4) {
+  selectedTiles.push(index);
+ }
+
+ renderTiles();
+}
+
+document.getElementById('deselect-btn').addEventListener('click',()=>{
+ selectedTiles=[];
+ renderTiles();
+});
+
+document.getElementById('shuffle-btn').addEventListener('click',()=>{
+ if(selectedTiles.length===0) {
+  const unsolved=allTiles.filter(t=>!t.solved);
+  shuffleArray(unsolved);
+  const solved=allTiles.filter(t=>t.solved);
+  allTiles=[...solved,...unsolved];
+  renderTiles();
+ }
+});
+
+submitGroup.addEventListener('click',()=>{
+
+ if(selectedTiles.length!==4) return;
+
+ const selected=selectedTiles.map(i=>allTiles[i]);
+ const categoryIndex=selected[0].categoryIndex;
+
+ const correct=selected.every(t=>t.categoryIndex===categoryIndex)
+  && !solvedCategories.includes(categoryIndex);
+
+ if(correct) {
+
+  selected.forEach(t=>t.solved=true);
+  solvedCategories.push(categoryIndex);
+
+  const category=CONFIG.categories[categoryIndex];
+
+  document.getElementById('solved-groups').insertAdjacentHTML(
+   'beforeend',
+   `<div class="group-result">
+    <strong>${escapeHTML(category.name)}</strong><br>
+    <span class="text-xs">${category.words.map(escapeHTML).join(' · ')}</span>
+   </div>`
+  );
+
+  selectedTiles=[];
+  renderTiles();
+
+  showMemoryModal(category);
+
+  if(solvedCategories.length===4) {
+   setTimeout(()=>{
+    document.getElementById('level-one-complete').classList.add('visible');
+   },800);
+  }
+
+ } else {
+
+  mistakes++;
+
+  document.getElementById('mistakes').textContent=
+   `Mistakes: ${mistakes} / ${MAX_MISTAKES}`;
+
+  selectedTiles.forEach(i=>{
+   const button=grid.children[i];
+   button.classList.add('wrong');
+  });
+
+  selectedTiles=[];
+
+  setTimeout(renderTiles,450);
+
+ }
+
+});
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#039;'
+ }[char]));
+}
+
+
+/* ==========================================================
+  CUSTOM MEMORY MODAL
+========================================================== */
+
+function showMemoryModal(category) {
+
+ document.getElementById('modal-category').textContent=category.name;
+ document.getElementById('modal-title').textContent=category.title;
+ document.getElementById('modal-note').textContent=category.note;
+
+ const photo=document.getElementById('modal-photo');
+
+ photo.innerHTML=category.photo
+  ? `<img src="${escapeHTML(category.photo)}" alt="Our memory">`
+  : `<span><i class="fa-regular fa-image mr-2"></i>Add our photo here</span>`;
+
+ const audioContainer=document.getElementById('modal-audio-container');
+ const audio=document.getElementById('modal-audio');
+
+ audio.pause();
+ audio.removeAttribute('src');
+
+ if(category.audio) {
+  audio.src=category.audio;
+  audioContainer.classList.remove('hidden');
+ } else {
+  audioContainer.classList.add('hidden');
+ }
+
+ document.getElementById('memory-modal').classList.add('open');
+}
+
+function closeMemoryModal() {
+ document.getElementById('modal-audio').pause();
+ document.getElementById('memory-modal').classList.remove('open');
+}
+
+document.getElementById('close-modal').addEventListener('click',closeMemoryModal);
+
+document.getElementById('memory-modal').addEventListener('click',e=>{
+ if(e.target.id==='memory-modal') closeMemoryModal();
+});
+
+document.getElementById('unlock-two').addEventListener('click',()=>{
+ currentUnlockedSection='krillion';
+ unlockScroll();
+ goToSection('krillion');
+});
+
+
+/* ==========================================================
+  KRILLION GAME
+========================================================== */
+
+document.getElementById('krillion-clue').textContent=CONFIG.krillion.clue;
+
+function submitKrillion() {
+
+ const input=document.getElementById('krillion-input');
+ const feedback=document.getElementById('guess-feedback');
+ const answer=CONFIG.krillion.answer.trim().toLowerCase();
+ const guess=input.value.trim().toLowerCase();
+
+ if(!guess) {
+  feedback.textContent='Come on, give it a guess ♡';
+  return;
+ }
+
+ if(guess===answer) {
+
+  feedback.textContent=CONFIG.krillion.successMessage;
+  feedback.style.color='#647e61';
+
+  document.getElementById('krillion-submit').disabled=true;
+  input.disabled=true;
+
+  document.getElementById('krillion-success').classList.add('visible');
+
+  // Celebrate!
+  document.getElementById('krillion-success').animate([
+   {transform:'scale(.9)',opacity:0},
+   {transform:'scale(1.05)',opacity:1},
+   {transform:'scale(1)',opacity:1}
+  ],{duration:700,easing:'ease-out'});
+
+  for(let i=0;i<90;i++) {
+   setTimeout(()=>{
+    const p=document.createElement('div');
+    p.className='particle';
+    p.textContent=particles[Math.floor(Math.random()*particles.length)];
+    p.style.left=Math.random()*100+'vw';
+    p.style.fontSize=(15+Math.random()*25)+'px';
+    p.style.animationDuration=(3+Math.random()*4)+'s';
+    p.style.setProperty('--drift',(Math.random()*180-90)+'px');
+    p.style.setProperty('--rotation','360deg');
+    particleContainer.appendChild(p);
+    setTimeout(()=>p.remove(),8000);
+   },i*10);
+  }
+
+  // Unlock the rest of the website.
+  unlockScroll();
+
+  setTimeout(()=>goToSection('gifts'),1800);
+
+ } else {
+  feedback.textContent='Not quite... Think about it a little more ♡';
+  feedback.style.color='#bd817d';
+  input.classList.add('wrong');
+
+  setTimeout(()=>input.classList.remove('wrong'),400);
+ }
+}
+
+document.getElementById('krillion-submit').addEventListener('click',submitKrillion);
+
+document.getElementById('krillion-input').addEventListener('keydown',e=>{
+ if(e.key==='Enter') submitKrillion();
+});
+
+
+/* ==========================================================
+  SCRATCH-OFF GIFT CARDS
+========================================================== */
+
+const scratchGrid=document.getElementById('scratch-grid');
+
+CONFIG.gifts.forEach((gift,index)=>{
+
+ const card=document.createElement('div');
+ card.className='scratch-card';
+
+ card.innerHTML=`
+  <div class="prize-content">
+   <div class="prize-number">${escapeHTML(gift.number)}</div>
+   <div class="prize-title">${escapeHTML(gift.title)}</div>
+   <p class="prize-desc">${escapeHTML(gift.description)}</p>
+   <div class="divider"></div>
+   <p class="text-xs text-rose italic">${escapeHTML(gift.footer)}</p>
+  </div>
+
+  <canvas class="scratch-canvas"></canvas>
+
+  <div class="scratch-hint">
+   <i class="fa-solid fa-hand-pointer mr-2"></i>
+   SCRATCH TO REVEAL
+  </div>
+ `;
+
+ scratchGrid.appendChild(card);
+
+ const canvas=card.querySelector('canvas');
+ const ctx=canvas.getContext('2d');
+
+ let drawing=false;
+ let scratched=0;
+ let revealed=false;
+
+ function resizeCanvas() {
+
+  const rect=card.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+
+  canvas.width=rect.width*dpr;
+  canvas.height=rect.height*dpr;
+
+  canvas.style.width=rect.width+'px';
+  canvas.style.height=rect.height+'px';
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  // Matte foil surface
+  const gradient=ctx.createLinearGradient(0,0,rect.width,rect.height);
+  gradient.addColorStop(0,'#c8c0b8');
+  gradient.addColorStop(.5,'#e6ded6');
+  gradient.addColorStop(1,'#bcb2a8');
+
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,rect.width,rect.height);
+
+  // Foil details
+  ctx.fillStyle='rgba(255,255,255,.18)';
+  for(let i=0;i<30;i++) {
+   ctx.beginPath();
+   ctx.arc(Math.random()*rect.width,Math.random()*rect.height,Math.random()*2,0,Math.PI*2);
+   ctx.fill();
+  }
+
+  ctx.fillStyle='#746b63';
+  ctx.font='11px DM Sans';
+  ctx.textAlign='center';
+  ctx.fillText('A LITTLE SOMETHING FOR YOU',rect.width/2,rect.height/2-7);
+
+  ctx.font='22px Playfair Display';
+  ctx.fillText('♡',rect.width/2,rect.height/2+25);
+
+  ctx.globalCompositeOperation='destination-out';
+
+ }
+
+ resizeCanvas();
+
+ function getPosition(e) {
+  const rect=canvas.getBoundingClientRect();
+  return {
+   x:e.clientX-rect.left,
+   y:e.clientY-rect.top
+  };
+ }
+
+ function scratch(e) {
+
+  if(!drawing||revealed) return;
+
+  const pos=getPosition(e);
+
+  ctx.beginPath();
+  ctx.arc(pos.x,pos.y,21,0,Math.PI*2);
+  ctx.fill();
+
+  scratched++;
+
+  if(scratched%8===0) checkProgress();
+
+ }
+
+ function checkProgress() {
+
+  const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+  let transparent=0;
+
+  for(let i=3;i<image.data.length;i+=4) {
+   if(image.data[i]===0) transparent++;
+  }
+
+  if(transparent/image.data.length*4>.38) {
+   revealed=true;
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+   card.querySelector('.scratch-hint').textContent='REVEALED WITH LOVE ♡';
+  }
+
+ }
+
+ canvas.addEventListener('pointerdown',e=>{
+  drawing=true;
+  canvas.setPointerCapture(e.pointerId);
+  scratch(e);
+ });
+
+ canvas.addEventListener('pointermove',scratch);
+
+ canvas.addEventListener('pointerup',()=>{
+  drawing=false;
+  checkProgress();
+ });
+
+ canvas.addEventListener('pointercancel',()=>{
+  drawing=false;
+ });
+
+});
+
+
+/* ==========================================================
+  MEMORY LANE TIMELINE
+========================================================== */
+
+const timeline=document.getElementById('timeline');
+
+CONFIG.timeline.forEach((item,index)=>{
+
+ const entry=document.createElement('article');
+ entry.className='timeline-item';
+
+ entry.innerHTML=`
+  <div class="timeline-dot"></div>
+
+  <div class="timeline-date">${escapeHTML(item.date)}</div>
+
+  <h3 class="timeline-title">${escapeHTML(item.title)}</h3>
+
+  <p class="timeline-note">${escapeHTML(item.note)}</p>
+
+  ${item.photo
+   ? `<img class="timeline-photo" src="${escapeHTML(item.photo)}" alt="${escapeHTML(item.title)}" loading="lazy">`
+   : `<div class="timeline-photo flex items-center justify-center text-stone-400 text-xs">
+       <span><i class="fa-regular fa-image mr-2"></i>Our photo goes here</span>
+      </div>`
+  }
+ `;
+
+ timeline.appendChild(entry);
+
+});
+
+
+/* ==========================================================
+  SCROLL REVEAL OBSERVER
+========================================================== */
+
+const observer=new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting) {
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.timeline-item').forEach(item=>{
+ observer.observe(item);
+});
+
+
+/* ==========================================================
+  INITIALISE
+========================================================== */
+
+initializeConnections();
+
+</script>
+
+</body>
+</html>
