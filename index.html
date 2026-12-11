@@ -48,6 +48,49 @@
     html { scroll-behavior: auto; }
     .reveal, .memory { transition-duration: .01s; transform: none !important; }
   }
+
+  /* Lyrics collage */
+  .lyrics-board {
+    background: #24171b;
+    background-image: radial-gradient(rgba(255,255,255,.035) .7px, transparent .7px);
+    background-size: 9px 9px;
+  }
+  .lyric-card {
+    position: relative;
+    min-width: 0;
+    padding: .45rem;
+    background: #f5e8e5;
+    box-shadow: 0 8px 20px rgba(0,0,0,.24);
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .lyric-card:nth-child(4n + 1) { --tilt: -2deg; background: #d9d3dc; }
+  .lyric-card:nth-child(4n + 2) { --tilt: 1.7deg; background: #e9b9b9; }
+  .lyric-card:nth-child(4n + 3) { --tilt: -1deg; background: #f2d6cf; }
+  .lyric-card:nth-child(4n) { --tilt: 2.2deg; background: #d7c5b6; }
+  .lyric-card:hover { transform: rotate(0) translateY(-4px) scale(1.025); z-index: 2; box-shadow: 0 14px 28px rgba(0,0,0,.3); }
+  .lyric-card img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .lyric-placeholder {
+    min-height: 145px;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    border: 1px dashed rgba(74,36,49,.4);
+    color: #4A2431;
+    text-align: center;
+    font-size: .72rem;
+    line-height: 1.5;
+  }
+  .lyric-card.tall { grid-row: span 2; }
+  .lyric-card.wide { grid-column: span 2; }
+  @media (min-width: 768px) {
+    .lyric-card { padding: .6rem; }
+    .lyric-placeholder { min-height: 180px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lyric-card { transition: none; }
+  }
+
 </style>
 </head>
 
@@ -139,6 +182,24 @@
       </div>
     </section>
 
+
+    <!-- ============ SECTION 6: LYRICS THAT REMIND ME OF YOU ============ -->
+    <section id="lyrics" class="px-4 md:px-6 py-24 bg-[#F3E7E2]">
+      <div class="reveal text-center max-w-3xl mx-auto">
+        <p class="uppercase tracking-[.3em] text-xs text-rose">A little soundtrack of us</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-2">Lyrics That Remind Me of You</h2>
+        <p class="mt-3 text-wine/70">Little pieces of songs that feel a little like you, a little like us.</p>
+      </div>
+
+      <div class="lyrics-board relative max-w-5xl mx-auto mt-12 p-5 md:p-10 rounded-sm shadow-2xl overflow-hidden">
+        <div class="absolute top-4 left-4 text-2xl text-[#D5B47A] opacity-80" aria-hidden="true">✳ ✦</div>
+        <div class="absolute top-5 right-5 text-2xl text-[#D5B47A] opacity-80" aria-hidden="true">♫</div>
+        <div id="lyricsCollage" class="relative grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6 items-stretch"></div>
+        <div class="absolute bottom-4 right-5 text-3xl text-[#E7A6A7] opacity-80" aria-hidden="true">♡</div>
+      </div>
+      <p class="text-center text-xs text-wine/50 mt-5">A few words, a lot of feelings. ♡</p>
+    </section>
+
     <footer class="text-center py-16 px-6 bg-wine text-cream">
       <p id="footerText" class="font-serif italic text-3xl"></p>
       <button id="resetBtn" class="mt-6 text-xs text-cream/50 underline">Play it all again</button>
@@ -213,7 +274,7 @@
    - If your text contains a double quote ("), write it as \" instead.
    ===================================================================== */
 const CONFIG = {
-  testMode: false,   // true = Level 2, gifts and timeline are unlocked while you edit
+  testMode: true,   // true = Level 2, gifts and timeline are unlocked while you edit
 
   heroKicker: "For my favorite person",
   heroTitle:  "Today (26 big years ago) the world got you. Lucky world. Luckier me 🤍",
@@ -710,9 +771,30 @@ CONFIG.memories.forEach((m, i) => {
 const once = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .1 });
 document.querySelectorAll('.reveal').forEach(el => once.observe(el));
 
+
+/* ============ LYRICS COLLAGE ============ */
+const lyricLayout = ['tall', '', 'wide', '', '', 'tall', '', '', 'wide', '', 'tall', '', ''];
+CONFIG.lyricImages.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = `lyric-card rounded-sm ${lyricLayout[i] || ''}`;
+  if (item.image) {
+    const img = new Image();
+    img.src = item.image;
+    img.alt = item.alt || `Song lyric screenshot ${i + 1}`;
+    img.loading = 'lazy';
+    img.onerror = () => {
+      card.innerHTML = `<div class="lyric-placeholder"><span>♡<br>Image ${i + 1}<br>Check image URL</span></div>`;
+    };
+    card.appendChild(img);
+  } else {
+    card.innerHTML = `<div class="lyric-placeholder"><span class="text-2xl block mb-2">♫</span>Screenshot ${i + 1}<br><span class="opacity-70">Add your lyric image in CONFIG</span></div>`;
+  }
+  $('lyricsCollage').appendChild(card);
+});
+
 /* ============ SIDE DOTS ============ */
 function renderDots() {
-  const names = { hero:'Birthday', connections:'Level 1', dive:'Level 2', vault:'Gifts', memories:'Memories' };
+  const names = { hero:'Birthday', connections:'Level 1', dive:'Level 2', vault:'Gifts', memories:'Memories', lyrics:'Lyrics' };
   $('dots').innerHTML = Object.entries(names).map(([id, name], i) => {
     const lock = $('locked').hidden && i > 1;
     return lock
