@@ -1,745 +1,732 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7f3ed" />
-  <meta name="description" content="A little birthday world, made with love." />
-  <title>For You, Always ♡</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, My Love</title>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <script>
+<script>
+  if (window.tailwind) {
     tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#f7f3ed',
-            ink: '#34312f',
-            muted: '#817a73',
-            rose: '#c98283',
-            roseDeep: '#a85f67',
-            blush: '#f0dfdc',
-            sage: '#dce5d9',
-            sand: '#e9dfd2'
-          },
-          fontFamily: {
-            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', 'Arial', 'sans-serif']
-          },
-          boxShadow: {
-            soft: '0 18px 60px rgba(69, 52, 43, .09)'
-          }
-        }
-      }
+      theme: { extend: {
+        colors: { cream:'#FBF6F0', blush:'#F5E1DE', rose:'#A94F63', wine:'#4A2431', gold:'#B8955A' },
+        fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] }
+      } }
     };
-  </script>
+  }
+</script>
 
-  <!-- Elegant serif + clean sans typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; }
+  html:has(dialog[open]) { overflow: hidden; }
+  [hidden] { display: none !important; }
 
-  <style>
-    :root { --paper:#f7f3ed; --ink:#34312f; --rose:#c98283; --rose-deep:#a85f67; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:"DM Sans",sans-serif; overflow-x:hidden; }
-    body.modal-open { overflow:hidden; }
-    ::selection { background:#ead0cd; color:#34312f; }
-    .serif { font-family:"Cormorant Garamond",Georgia,serif; }
-    .section-shell { width:min(1120px, calc(100% - 40px)); margin-inline:auto; }
-    .eyebrow { letter-spacing:.22em; text-transform:uppercase; font-size:.67rem; font-weight:700; color:#a27d78; }
-    .section-title { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(2.65rem,6vw,4.7rem); line-height:.95; font-weight:500; letter-spacing:-.035em; }
-    .soft-button { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; border:1px solid #c98283; background:#c98283; color:white; border-radius:999px; padding:.92rem 1.55rem; font-size:.82rem; font-weight:600; letter-spacing:.04em; transition:transform .25s, background .25s, box-shadow .25s; box-shadow:0 8px 22px #c9828330; }
-    .soft-button:hover { transform:translateY(-2px); background:#b86f75; box-shadow:0 12px 28px #c9828345; }
-    .soft-button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
-    .outline-button { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; border:1px solid #d8c9bf; color:#5d5550; border-radius:999px; padding:.82rem 1.25rem; font-size:.78rem; font-weight:600; transition:.2s; }
-    .outline-button:hover { border-color:#c98283; color:#a85f67; background:#fffaf6; }
-    .nav-glass { background:rgba(247,243,237,.86); backdrop-filter:blur(16px); border-bottom:1px solid #e9e0d7; }
-    .nav-link { color:#756d66; font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; transition:color .2s; }
-    .nav-link:hover,.nav-link.active { color:#a85f67; }
-    .hero-orb { position:absolute; border-radius:50%; filter:blur(1px); pointer-events:none; }
-    .hero-photo { background:linear-gradient(145deg,#e8d7cf,#d7c9bd 55%,#e9e1d7); }
-    .timer-cell { min-width:66px; padding:.75rem .65rem; border:1px solid #e8ddd4; background:#fffaf6b8; border-radius:14px; }
-    .timer-number { font-family:"Cormorant Garamond",serif; font-size:2.2rem; line-height:1; }
-    .timer-label { margin-top:.35rem; color:#93867d; font-size:.57rem; letter-spacing:.16em; text-transform:uppercase; }
-    #particle-layer { position:fixed; inset:0; z-index:80; overflow:hidden; pointer-events:none; }
-    .particle { position:absolute; top:-12vh; user-select:none; will-change:transform,opacity; animation:fall var(--duration) cubic-bezier(.16,.55,.38,1) forwards; filter:drop-shadow(0 4px 8px #8d5c5c22); }
-    @keyframes fall { 0%{transform:translate3d(0,-8vh,0) rotate(0deg) scale(.65);opacity:0} 8%{opacity:1} 75%{opacity:.95} 100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin)) scale(1.15);opacity:0} }
-    .tile { min-height:104px; border:1px solid #e6ddd4; border-radius:13px; background:#fffaf6; color:#514b46; padding:.8rem .55rem; font-size:.77rem; line-height:1.25; font-weight:700; letter-spacing:.025em; text-align:center; transition:transform .18s,border-color .18s,background .18s,box-shadow .18s; }
-    .tile:hover { transform:translateY(-2px); border-color:#cda5a0; }
-    .tile.selected { background:#f2e1df; border-color:#c98283; color:#8e5359; box-shadow:0 0 0 2px #c9828320; }
-    .tile.solved { cursor:default; color:#52634f; background:#dfe8dc; border-color:#c6d5c1; }
-    .tile.shake { animation:shake .32s; }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
-    .game-panel { background:#fffaf6; border:1px solid #e9dfd6; border-radius:24px; box-shadow:0 18px 60px rgba(69,52,43,.06); }
-    .modal-backdrop { position:fixed; inset:0; z-index:100; background:rgba(42,35,32,.48); backdrop-filter:blur(8px); display:grid; place-items:center; padding:18px; opacity:0; visibility:hidden; transition:opacity .25s,visibility .25s; }
-    .modal-backdrop.open { opacity:1; visibility:visible; }
-    .modal-card { width:min(560px,100%); max-height:min(88vh,850px); overflow:auto; background:#fbf7f1; border:1px solid #f2e9df; border-radius:24px; padding:clamp(22px,5vw,38px); transform:translateY(16px) scale(.98); transition:transform .28s; box-shadow:0 28px 90px #1c151333; }
-    .modal-backdrop.open .modal-card { transform:translateY(0) scale(1); }
-    .media-placeholder { min-height:145px; border:1px dashed #d8c5b9; border-radius:16px; background:linear-gradient(135deg,#f4e9e2,#eee6dc); display:grid; place-items:center; color:#9d8178; overflow:hidden; }
-    .media-placeholder img { width:100%; height:100%; min-height:145px; object-fit:cover; }
-    .krill-progress { height:4px; border-radius:9px; background:#eadfd6; overflow:hidden; }
-    .krill-progress > span { display:block; height:100%; background:#c98283; width:0; transition:width .35s; }
-    .answer-option { width:100%; text-align:left; padding:1rem 1.1rem; border:1px solid #e7ddd4; border-radius:14px; background:#fffdfa; color:#514b46; font-size:.86rem; transition:.2s; }
-    .answer-option:hover { border-color:#c98283; background:#fbf0ed; transform:translateY(-1px); }
-    .answer-option:disabled { cursor:default; opacity:.7; transform:none; }
-    .gift-card { position:relative; min-height:270px; border-radius:20px; overflow:hidden; background:#fffaf6; border:1px solid #e9dfd6; box-shadow:0 14px 36px #45342b0c; }
-    .gift-art { min-height:270px; padding:25px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-    .scratch-canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair; z-index:3; }
-    .scratch-hint { position:absolute; z-index:4; bottom:14px; left:0; right:0; text-align:center; color:#6e625a; font-size:.65rem; letter-spacing:.13em; text-transform:uppercase; pointer-events:none; mix-blend-mode:multiply; }
-    .gift-card.revealed .scratch-canvas,.gift-card.revealed .scratch-hint { opacity:0; pointer-events:none; transition:opacity .6s; }
-    .timeline-line { position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(#d8b9b2,#d9cfc3 80%,transparent); transform:translateX(-50%); }
-    .timeline-item { position:relative; width:50%; padding:0 54px 72px 0; opacity:0; transform:translateY(28px); transition:opacity .8s,transform .8s; }
-    .timeline-item.visible { opacity:1; transform:translateY(0); }
-    .timeline-item:nth-of-type(even) { margin-left:50%; padding:0 0 72px 54px; }
-    .timeline-dot { position:absolute; right:-6px; top:9px; width:12px; height:12px; border-radius:50%; background:#c98283; border:3px solid var(--paper); box-shadow:0 0 0 1px #c98283; }
-    .timeline-item:nth-of-type(even) .timeline-dot { right:auto; left:-6px; }
-    .timeline-photo { height:230px; border-radius:16px; overflow:hidden; background:linear-gradient(135deg,#e8d8ce,#d7c9bd); border:1px solid #e6d9ce; }
-    .timeline-photo img { width:100%; height:100%; object-fit:cover; }
-    .timeline-note { font-family:"Cormorant Garamond",serif; font-size:1.35rem; line-height:1.35; color:#5b514b; }
-    .fade-up { opacity:0; transform:translateY(18px); transition:opacity .8s,transform .8s; }
-    .fade-up.visible { opacity:1; transform:translateY(0); }
-    .locked-note { border:1px solid #eadfd6; border-radius:14px; background:#f8f1ea; padding:13px 15px; color:#84776f; font-size:.72rem; }
-    @media (max-width:640px) {
-      .section-shell { width:min(100% - 30px, 1120px); }
-      .tile { min-height:82px; padding:.6rem .3rem; font-size:.67rem; }
-      .timer-cell { min-width:58px; padding:.65rem .4rem; }
-      .timer-number { font-size:1.8rem; }
-      .timeline-line { left:8px; }
-      .timeline-item,.timeline-item:nth-of-type(even) { width:100%; margin-left:0; padding:0 0 48px 34px; }
-      .timeline-dot,.timeline-item:nth-of-type(even) .timeline-dot { left:2px; right:auto; }
-      .timeline-photo { height:205px; }
-      .gift-card,.gift-art { min-height:245px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
-    }
-  </style>
+  /* Gentle entrance for section content */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Timeline: slides in AND back out */
+  .memory { opacity: 0; transform: translateX(-40px); transition: opacity .8s ease, transform .8s ease; }
+  @media (min-width: 768px) { .memory.right { transform: translateX(40px); } }
+  .memory.in { opacity: 1; transform: none; }
+
+  .tile { transition: transform .15s ease, background-color .2s ease, color .2s ease; }
+  .tile:active { transform: scale(.95); }
+  .shake { animation: shake .4s ease; }
+  @keyframes shake { 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+  .pop { animation: pop .5s cubic-bezier(.2,.8,.2,1.2) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.9) translateY(12px); } to { opacity: 1; transform: none; } }
+
+  dialog::backdrop { background: rgba(40,16,24,.65); backdrop-filter: blur(4px); }
+  .scratch { touch-action: none; cursor: crosshair; transition: opacity .6s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .memory { transition-duration: .01s; transform: none !important; }
+  }
+</style>
 </head>
 
-<body>
-  <div id="particle-layer" aria-hidden="true"></div>
+<body class="bg-cream text-wine font-sans antialiased overflow-x-hidden">
 
-  <!-- Sticky navigation -->
-  <header class="nav-glass fixed top-0 left-0 right-0 z-50">
-    <div class="section-shell h-[68px] flex items-center justify-between">
-      <a href="#home" class="serif text-[1.55rem] text-[#8f6663] tracking-wide">for you<span class="text-rose">.</span></a>
-      <nav class="hidden sm:flex items-center gap-7">
-        <a class="nav-link" href="#home">Home</a>
-        <a class="nav-link" href="#connections">Our clues</a>
-        <a class="nav-link" href="#deep-dive">The deep dive</a>
-        <a class="nav-link" href="#gifts">Gift vault</a>
-        <a class="nav-link" href="#memories">Memories</a>
-      </nav>
-      <button id="mobile-menu-button" class="sm:hidden text-[#756d66] p-2" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+<canvas id="particles" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+<!-- Side navigation (desktop) -->
+<nav id="dots" class="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 flex-col gap-3 z-40" aria-label="Sections"></nav>
+
+<main>
+  <!-- ============ SECTION 1: HERO + COUNTDOWN ============ -->
+  <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-6 bg-gradient-to-b from-blush to-cream">
+    <p id="heroKicker" class="uppercase tracking-[.35em] text-xs text-rose mb-5"></p>
+    <h1 id="heroTitle" class="font-serif text-5xl md:text-7xl font-semibold leading-tight max-w-3xl"></h1>
+    <button id="birthdayBtn" class="mt-10 px-10 py-4 rounded-full bg-rose text-white font-serif text-2xl shadow-xl shadow-rose/30 hover:bg-wine hover:-translate-y-1 transition">
+      Happy Birthday SV <i class="fa-solid fa-heart ml-2 text-lg"></i>
+    </button>
+
+    <div class="mt-14">
+      <p class="font-serif italic text-xl mb-4" id="countLabel"></p>
+      <div id="countdown" class="flex justify-center gap-3 md:gap-5"></div>
     </div>
-    <nav id="mobile-menu" class="hidden sm:hidden px-5 pb-4 flex-col gap-3">
-      <a class="nav-link" href="#home">Home</a><a class="nav-link" href="#connections">Our clues</a><a class="nav-link" href="#deep-dive">The deep dive</a><a class="nav-link" href="#gifts">Gift vault</a><a class="nav-link" href="#memories">Memories</a>
-    </nav>
-  </header>
 
-  <main>
-    <!-- =========================================================
-         SECTION 1 — HERO + BIRTHDAY COUNTDOWN
-         ========================================================= -->
-    <section id="home" class="relative min-h-[790px] pt-28 pb-20 flex items-center overflow-hidden">
-      <div class="hero-orb w-[340px] h-[340px] bg-[#f0dfdc] opacity-70 -top-24 -left-28"></div>
-      <div class="hero-orb w-[260px] h-[260px] bg-[#e6e4d8] opacity-60 bottom-0 -right-24"></div>
-      <div class="section-shell relative z-10 grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center">
-        <div class="text-center lg:text-left">
-          <p class="eyebrow mb-5">A little corner of the internet, just for you</p>
-          <h1 class="serif text-[clamp(4rem,10vw,7.5rem)] leading-[.82] tracking-[-.055em] text-[#443b37]">Happy<br/><span class="italic text-[#bd8180]">Birthday.</span></h1>
-          <p class="max-w-md mx-auto lg:mx-0 mt-7 text-[.94rem] leading-7 text-[#82776f]">For my favourite person, my faraway favourite place, and the one I can't wait to celebrate in person.</p>
-          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-            <button id="birthday-button" class="soft-button"><i class="fa-solid fa-heart"></i> Make a little magic</button>
-            <a href="#connections" class="outline-button">Start the birthday adventure <i class="fa-solid fa-arrow-down text-[.65rem]"></i></a>
-          </div>
-          <p id="birthday-message" class="mt-4 text-xs text-[#a18d83] min-h-4" aria-live="polite"></p>
-        </div>
+    <a href="#connections" class="mt-14 text-rose animate-bounce" aria-label="Scroll to Level 1"><i class="fa-solid fa-chevron-down text-xl"></i></a>
+  </section>
 
-        <div class="relative max-w-[480px] w-full mx-auto">
-          <!-- PERSONAL PHOTO: replace the gradient placeholder with your own image URL in the img src. -->
-          <div class="hero-photo relative aspect-[4/4.4] rounded-[46%_46%_22px_22px] overflow-hidden shadow-soft border-[9px] border-[#fffaf6]">
-            <img src="" alt="A favourite photo of the two of you — add your photo URL here" class="hidden w-full h-full object-cover" id="hero-photo" />
-            <div id="hero-photo-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-              <div class="w-20 h-20 rounded-full bg-white/55 grid place-items-center text-[#ad7773] text-3xl mb-5"><i class="fa-regular fa-image"></i></div>
-              <p class="serif text-3xl text-[#705b53]">Your favourite<br/>two-person story.</p>
-              <p class="text-[.65rem] tracking-[.16em] uppercase text-[#9b8278] mt-4">Drop a photo here</p>
-            </div>
-          </div>
-          <div class="absolute -bottom-5 -left-5 bg-[#fffaf6] shadow-soft rounded-2xl px-5 py-4 rotate-[-5deg]">
-            <p class="serif italic text-xl text-[#9d6d6b]">you + me, always</p>
-            <p class="text-[.58rem] uppercase tracking-[.16em] text-[#a99a90] mt-1">no distance changes that</p>
-          </div>
-          <div class="absolute top-8 -right-4 text-[#c98283] text-3xl rotate-12">♡</div>
-        </div>
+  <!-- ============ SECTION 2: LEVEL 1, CONNECTIONS ============ -->
+  <section id="connections" class="min-h-screen flex items-center justify-center px-3 py-20">
+    <div class="reveal w-full max-w-2xl text-center">
+      <p class="uppercase tracking-[.3em] text-xs text-rose">Level 1</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-2">Our Connections</h2>
+      <p class="mt-3 text-sm md:text-base text-wine/70">Find four groups of four. Solve them all to unlock the rest of your present.</p>
 
-        <div class="lg:col-span-2 mt-8 text-center">
-          <div class="w-px h-12 bg-[#d9c9bf] mx-auto mb-5"></div>
-          <p class="eyebrow mb-3">Until we're in the same place again</p>
-          <p class="serif text-2xl text-[#62564f] mb-5">Countdown to the biggest birthday hug</p>
-          <div id="countdown" class="flex justify-center gap-2 sm:gap-3" aria-live="off">
-            <div class="timer-cell"><div class="timer-number" id="days">000</div><div class="timer-label">Days</div></div>
-            <div class="timer-cell"><div class="timer-number" id="hours">00</div><div class="timer-label">Hours</div></div>
-            <div class="timer-cell"><div class="timer-number" id="minutes">00</div><div class="timer-label">Minutes</div></div>
-            <div class="timer-cell"><div class="timer-number" id="seconds">00</div><div class="timer-label">Seconds</div></div>
-          </div>
-          <p class="text-[.65rem] text-[#a99a90] mt-3">January 10, 2027 · Your local time</p>
-        </div>
+      <div id="solved" class="mt-7 space-y-2"></div>
+      <div id="grid" class="mt-2 grid grid-cols-4 gap-2"></div>
+
+      <p id="gameMsg" class="h-6 mt-4 text-sm font-medium text-rose" role="status"></p>
+
+      <div id="controls" class="mt-2 flex justify-center gap-2 md:gap-3 text-sm">
+        <button id="shuffleBtn" class="px-4 py-2 rounded-full border border-wine/30 hover:bg-blush transition">Shuffle</button>
+        <button id="clearBtn" class="px-4 py-2 rounded-full border border-wine/30 hover:bg-blush transition">Deselect all</button>
+        <button id="submitBtn" class="px-6 py-2 rounded-full bg-wine text-white disabled:opacity-30 transition" disabled>Submit</button>
+      </div>
+
+      <div id="levelDone" class="mt-8 rounded-3xl bg-gradient-to-r from-rose to-wine text-white p-8" hidden>
+        <h3 class="font-serif text-4xl">Level 1 Complete! 🎉</h3>
+        <p class="mt-2 text-white/85">You know us so well. There's more waiting below.</p>
+        <a href="#dive" class="inline-block mt-5 px-7 py-3 rounded-full bg-white text-wine font-medium hover:-translate-y-0.5 transition">Keep going <i class="fa-solid fa-arrow-down ml-1"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Everything inside #locked stays hidden until Level 1 is solved -->
+  <div id="locked" hidden>
+
+    <!-- ============ SECTION 3: LEVEL 2, DEEP DIVE ============ -->
+    <section id="dive" class="min-h-screen flex items-center justify-center px-6 py-20 bg-gradient-to-b from-[#BFE3E6] via-[#2D6F86] to-[#0B1F3A] text-white">
+      <div class="reveal text-center max-w-xl">
+        <p class="uppercase tracking-[.3em] text-xs">Level 2</p>
+        <h2 class="font-serif text-5xl md:text-6xl font-semibold mt-2">The Deep Dive</h2>
+        <div class="text-6xl my-8 animate-bounce">🦐</div>
+        <p class="text-white/90">Seven questions about us. 25 seconds each. The obvious answer barely gets your feet wet. The rarer your answer, the deeper you go.</p>
+        <button id="diveBtn" class="mt-8 px-9 py-4 rounded-full bg-white text-[#0B1F3A] font-semibold hover:-translate-y-1 transition">Start the dive</button>
+        <p id="bestDepth" class="mt-4 text-sm text-white/70"></p>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 2 — CONNECTIONS GAME
-         CUSTOMIZE THE TILE TEXT + CATEGORY TITLES + NOTES IN THE JS DATA.
-         ========================================================= -->
-    <section id="connections" class="py-24 bg-[#f0ebe4]">
-      <div class="section-shell">
-        <div class="text-center max-w-2xl mx-auto mb-11">
-          <p class="eyebrow mb-4">Level one · a little memory test</p>
-          <h2 class="section-title">You know us<br/><span class="italic text-[#bd8180]">better than anyone.</span></h2>
-          <p class="text-sm text-[#857970] leading-7 mt-5">Find four groups of four. Each group has something in common — some are obvious, some are very us. Select four tiles, then submit your guess.</p>
-        </div>
-
-        <div class="max-w-[620px] mx-auto game-panel p-4 sm:p-7">
-          <div class="flex items-center justify-between mb-4">
-            <span class="eyebrow">Our connections</span>
-            <span id="mistakes" class="text-xs text-[#9b8c82]">Mistakes remaining: 4</span>
-          </div>
-          <div id="solved-groups" class="space-y-2 mb-3" aria-live="polite"></div>
-          <div id="connections-grid" class="grid grid-cols-4 gap-2 sm:gap-3"></div>
-          <div class="flex flex-wrap justify-center gap-2 mt-6">
-            <button id="shuffle-tiles" class="outline-button">Shuffle <i class="fa-solid fa-shuffle"></i></button>
-            <button id="deselect-tiles" class="outline-button">Deselect all</button>
-            <button id="submit-tiles" class="soft-button" disabled>Submit <i class="fa-solid fa-arrow-right"></i></button>
-          </div>
-          <p id="connections-feedback" class="text-center text-xs text-[#a18d83] mt-4 min-h-4" aria-live="polite">Select four tiles to make a connection.</p>
-          <div id="level-one-banner" class="hidden mt-6 rounded-2xl bg-[#e1e9dc] border border-[#cbd9c6] text-center p-6">
-            <p class="eyebrow !text-[#71836c]">All four connections found</p>
-            <p class="serif text-4xl text-[#53644f] mt-1">Level 1 Complete!</p>
-            <p class="text-xs text-[#72806e] mt-2">You know the little details. Now let's see how deep you can go.</p>
-            <a href="#deep-dive" class="inline-flex items-center gap-2 mt-4 text-xs font-bold tracking-wider uppercase text-[#61735c]">Continue down <i class="fa-solid fa-arrow-down"></i></a>
-          </div>
-        </div>
-        <p class="text-center text-[.67rem] text-[#a3978e] mt-5">Psst: edit the placeholder words in the <code>CONNECTION_GROUPS</code> section of the script.</p>
+    <!-- ============ SECTION 4: SCRATCH-OFF VAULT ============ -->
+    <section id="vault" class="min-h-screen flex items-center justify-center px-5 py-20 bg-blush">
+      <div class="reveal w-full max-w-4xl text-center">
+        <p class="uppercase tracking-[.3em] text-xs text-rose">Your presents</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-2">The Gift Vault</h2>
+        <p class="mt-3 text-wine/70">Click and drag (or use your finger) to scratch each ticket.</p>
+        <div id="tickets" class="mt-10 grid sm:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 3 — SEVEN-QUESTION DEEP DIVE
-         Edit DEEP_DIVE_QUESTIONS in the script. Each question has 4 options.
-         ========================================================= -->
-    <section id="deep-dive" class="py-24">
-      <div class="section-shell">
-        <div class="max-w-2xl mx-auto text-center mb-12">
-          <p class="eyebrow mb-4">Level two · seven little depths</p>
-          <h2 class="section-title">How deep does<br/><span class="italic text-[#bd8180]">your love go?</span></h2>
-          <p class="text-sm leading-7 text-[#857970] mt-5">Seven questions. Seven chances to prove you know the tiny things, the big things, and all the things in between.</p>
-        </div>
-
-        <div class="max-w-[660px] mx-auto">
-          <div class="game-panel p-6 sm:p-9">
-            <div id="deep-dive-intro" class="text-center py-6">
-              <div class="w-16 h-16 mx-auto rounded-full bg-[#f1e1de] text-[#b77c7b] grid place-items-center text-2xl mb-5"><i class="fa-solid fa-water"></i></div>
-              <p class="eyebrow">Ready when you are</p>
-              <h3 class="serif text-4xl mt-2">Take the plunge.</h3>
-              <p class="text-sm text-[#8b7e75] mt-3 max-w-sm mx-auto leading-6">Answer all seven questions to reach the bottom. No pressure — this is just for fun (and a little bit of bragging rights).</p>
-              <button id="start-deep-dive" class="soft-button mt-7">Dive in <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-            <div id="deep-dive-game" class="hidden">
-              <div class="flex justify-between items-center mb-3">
-                <span class="eyebrow" id="question-count">Question 1 of 7</span>
-                <span class="text-xs text-[#9b8c82]" id="depth-label">Depth: 0 m</span>
-              </div>
-              <div class="krill-progress mb-8"><span id="deep-progress"></span></div>
-              <p class="eyebrow mb-3">A question from the deep</p>
-              <h3 id="deep-question" class="serif text-3xl sm:text-4xl leading-tight mb-6">Question placeholder</h3>
-              <div id="deep-options" class="grid gap-3"></div>
-              <p id="deep-feedback" class="text-xs text-[#a18d83] mt-5 min-h-4" aria-live="polite"></p>
-            </div>
-            <div id="deep-dive-result" class="hidden text-center py-7">
-              <div class="text-4xl text-[#bd8180] mb-4">♡</div>
-              <p class="eyebrow">You made it all the way down</p>
-              <h3 class="serif text-5xl mt-2">My favourite depth.</h3>
-              <p id="deep-result-copy" class="text-sm text-[#857970] leading-7 max-w-md mx-auto mt-4">The best part of every answer is that it's you.</p>
-              <button id="replay-deep-dive" class="outline-button mt-7">Play again <i class="fa-solid fa-rotate-right"></i></button>
-            </div>
-          </div>
-        </div>
+    <!-- ============ SECTION 5: MEMORY LANE (newest first) ============ -->
+    <section id="memories" class="px-5 py-24">
+      <div class="reveal text-center">
+        <p class="uppercase tracking-[.3em] text-xs text-rose">Rewind</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-semibold mt-2">Memory Lane</h2>
+        <p class="mt-3 text-wine/70">From today, all the way back to hello.</p>
+      </div>
+      <div class="relative max-w-5xl mx-auto mt-16">
+        <div class="absolute left-3 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-rose via-gold to-transparent"></div>
+        <ol id="timeline" class="space-y-16 md:space-y-24"></ol>
       </div>
     </section>
 
-    <!-- =========================================================
-         SECTION 4 — SCRATCH-OFF GIFT VAULT
-         Replace voucher-image.png with your hosted PNG URLs in GIFTS below.
-         ========================================================= -->
-    <section id="gifts" class="py-24 bg-[#f0ebe4]">
-      <div class="section-shell">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <p class="eyebrow mb-4">A few things to look forward to</p>
-          <h2 class="section-title">The birthday<br/><span class="italic text-[#bd8180]">gift vault.</span></h2>
-          <p class="text-sm text-[#857970] leading-7 mt-5">Four little surprises, hidden under a layer of birthday magic. Scratch each ticket with your finger or mouse to reveal what's waiting for you.</p>
-        </div>
-        <div id="gift-grid" class="grid sm:grid-cols-2 gap-5 max-w-[900px] mx-auto"></div>
-        <p class="text-center text-[.67rem] text-[#a3978e] mt-7">Scratch across the silver surface to reveal each voucher.</p>
-      </div>
-    </section>
+    <footer class="text-center py-16 px-6 bg-wine text-cream">
+      <p id="footerText" class="font-serif italic text-3xl"></p>
+      <button id="resetBtn" class="mt-6 text-xs text-cream/50 underline">Play it all again</button>
+    </footer>
+  </div>
+</main>
 
-    <!-- =========================================================
-         SECTION 5 — REVERSE MEMORY TIMELINE
-         Edit MEMORIES in the script and add photo URLs to image.
-         ========================================================= -->
-    <section id="memories" class="py-24">
-      <div class="section-shell">
-        <div class="text-center max-w-2xl mx-auto mb-20">
-          <p class="eyebrow mb-4">A story still being written</p>
-          <h2 class="section-title">Memory lane,<br/><span class="italic text-[#bd8180]">in reverse.</span></h2>
-          <p class="text-sm text-[#857970] leading-7 mt-5">Starting right here, right now — and wandering backwards to the moment everything began.</p>
-        </div>
-        <div id="timeline" class="relative max-w-[900px] mx-auto">
-          <div class="timeline-line"></div>
-          <!-- Timeline entries are rendered from MEMORIES in the script, newest first. -->
-        </div>
-        <div class="text-center pt-4">
-          <div class="text-3xl text-[#c98283] mb-4">♡</div>
-          <p class="serif text-4xl sm:text-5xl text-[#5a4d47]">And the best is still ahead.</p>
-          <p class="text-xs tracking-[.18em] uppercase text-[#a18d83] mt-4">Happy birthday, my love.</p>
-          <p class="serif italic text-2xl text-[#bd8180] mt-5">Until the next page.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+<!-- Memory popup (Level 1) -->
+<dialog id="memoryModal" class="m-auto w-[min(92vw,28rem)] max-h-[90vh] rounded-3xl bg-cream text-wine p-0 shadow-2xl">
+  <div class="pop p-7 text-center">
+    <p class="uppercase tracking-[.25em] text-xs text-rose">You found</p>
+    <h3 id="mTitle" class="font-serif text-3xl font-semibold mt-1"></h3>
+    <div id="mPhoto" class="mt-5 aspect-[4/3] rounded-2xl overflow-hidden bg-blush grid place-items-center text-rose"></div>
+    <p id="mNote" class="font-serif italic text-xl mt-5 leading-relaxed"></p>
+    <div class="mt-5 flex items-center gap-3 bg-white rounded-full p-2 pr-5 shadow-sm">
+      <button id="playBtn" class="w-11 h-11 shrink-0 rounded-full bg-rose text-white disabled:opacity-40" aria-label="Play voice note"><i class="fa-solid fa-play"></i></button>
+      <div class="flex-1 h-1.5 rounded-full bg-blush overflow-hidden"><div id="audioBar" class="h-full w-0 bg-rose"></div></div>
+      <span id="audioTime" class="text-xs text-wine/60 tabular-nums">0:00</span>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+    <button id="mClose" class="mt-6 px-7 py-2.5 rounded-full bg-wine text-white">Close</button>
+  </div>
+</dialog>
 
-  <footer class="py-8 border-t border-[#e9dfd6] text-center">
-    <p class="serif italic text-xl text-[#9d7772]">made with all my love, from wherever I am.</p>
-    <p class="text-[.58rem] tracking-[.18em] uppercase text-[#b0a39a] mt-2">♡ · always yours · ♡</p>
-  </footer>
+<!-- Deep Dive popup (Level 2) -->
+<dialog id="diveModal" class="m-auto w-[min(94vw,32rem)] max-h-[92vh] rounded-3xl p-0 text-white shadow-2xl bg-[#14506B] transition-colors duration-1000">
+  <div class="p-6 md:p-8">
+    <div class="flex justify-between items-center text-sm">
+      <span id="dCount"></span>
+      <span id="dDepth" class="font-semibold tabular-nums"></span>
+      <button id="dClose" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+    </div>
 
-  <!-- Modal for a solved Connections category -->
-  <div id="connection-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="connection-modal-title">
-    <div class="modal-card relative">
-      <button class="modal-close absolute top-5 right-5 text-[#9a8980] hover:text-[#a85f67]" aria-label="Close"><i class="fa-solid fa-xmark text-lg"></i></button>
-      <p class="eyebrow">A little thing I wanted you to know</p>
-      <h3 id="connection-modal-title" class="serif text-4xl mt-2">A piece of us.</h3>
-      <p id="connection-modal-note" class="text-sm leading-7 text-[#756a62] mt-4"></p>
-      <div class="grid sm:grid-cols-2 gap-3 mt-6">
-        <div id="connection-modal-photo" class="media-placeholder"><div class="text-center p-4"><i class="fa-regular fa-image text-2xl mb-2"></i><p class="text-xs">Add a photo URL in the group settings</p></div></div>
-        <div class="media-placeholder p-4 flex flex-col items-center justify-center text-center">
-          <i class="fa-solid fa-microphone-lines text-2xl mb-3"></i>
-          <p class="text-xs font-semibold text-[#806b63]">A voice note for you</p>
-          <audio id="connection-audio" controls class="w-full mt-3 hidden"></audio>
-          <p id="connection-audio-placeholder" class="text-[.65rem] text-[#a18d83] mt-2">Add an audio URL in the group settings</p>
-        </div>
+    <div id="dPlay" class="text-center">
+      <div class="mt-4 h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="dTimer" class="h-full bg-[#7FE3D4]"></div></div>
+      <p id="dSecs" class="text-xs mt-2 text-white/70"></p>
+      <h3 id="dQ" class="font-serif text-3xl mt-5 min-h-[6rem]"></h3>
+      <form id="dForm" class="mt-4 flex gap-2" autocomplete="off">
+        <input id="dInput" class="flex-1 min-w-0 rounded-full px-5 py-3 text-wine outline-none" placeholder="Type your answer…" aria-label="Your answer">
+        <button class="px-5 rounded-full bg-[#7FE3D4] text-[#0B1F3A] font-semibold">Dive</button>
+      </form>
+      <p id="dMsg" class="h-6 mt-3 text-sm text-[#FFD1D1]" role="status"></p>
+      <button id="dPass" class="text-xs underline text-white/60">I give up on this one</button>
+    </div>
+
+    <div id="dResult" class="text-center py-8" hidden>
+      <div id="rIcon" class="text-6xl pop"></div>
+      <h3 id="rTier" class="font-serif text-4xl mt-4"></h3>
+      <p id="rText" class="mt-2 text-white/80"></p>
+      <button id="dNext" class="mt-7 px-8 py-3 rounded-full bg-white text-[#0B1F3A] font-semibold"></button>
+    </div>
+
+    <div id="dEnd" class="text-center py-5" hidden>
+      <p class="uppercase tracking-[.25em] text-xs text-white/70">Final depth</p>
+      <h3 id="eDepth" class="font-serif text-6xl mt-2"></h3>
+      <p id="eMsg" class="font-serif italic text-xl mt-3"></p>
+      <ul id="eList" class="mt-5 text-sm text-left space-y-2 max-h-56 overflow-y-auto"></ul>
+      <div class="mt-6 flex justify-center gap-3">
+        <button id="eAgain" class="px-6 py-2.5 rounded-full border border-white/40">Dive again</button>
+        <button id="eDone" class="px-6 py-2.5 rounded-full bg-white text-[#0B1F3A] font-semibold">Open my gifts</button>
       </div>
-      <button class="soft-button mt-7 w-full modal-close">Keep going <i class="fa-solid fa-heart"></i></button>
     </div>
   </div>
+</dialog>
 
-  <script>
-    /* ============================================================
-       PERSONALIZE EVERYTHING HERE
-       ------------------------------------------------------------
-       1) Replace placeholder tile names with your own words.
-       2) Every Connections group must contain exactly 4 unique tiles.
-       3) Set photo and audio to hosted URLs, or leave them blank.
-       4) Replace each question/options and the answer index (0–3).
-       5) Replace voucher image paths with your PNG URLs.
-       6) Add timeline moments newest first (birthday/current -> first met).
-       ============================================================ */
+<script>
+/* =====================================================================
+   ✏️  CUSTOMIZE EVERYTHING HERE. You shouldn't need to edit anything else.
+   - Photo / audio / PNG values: paste a URL, or a file path such as
+     "photos/us.jpg" (keep that folder next to index.html).
+   - Leave a value as "" to show the placeholder.
+   - If your text contains a double quote ("), write it as \" instead.
+   ===================================================================== */
+const CONFIG = {
+  testMode: false,   // true = Level 2, gifts and timeline are unlocked while you edit
 
-    const CONNECTION_GROUPS = [
-      {
-        name: "Places we've been",
-        color: "sage",
-        words: ["PLACE 01", "PLACE 02", "PLACE 03", "PLACE 04"],
-        note: "CUSTOMIZE THIS NOTE: A place can become a favourite simply because I got to experience it with you. Here's to all the places still waiting for us.",
-        photo: "", // e.g. "https://your-site.com/photos/trip.jpg"
-        audio: ""  // e.g. "https://your-site.com/audio/voice-note.mp3"
-      },
-      {
-        name: "The inside jokes",
-        color: "blush",
-        words: ["JOKE 01", "JOKE 02", "JOKE 03", "JOKE 04"],
-        note: "CUSTOMIZE THIS NOTE: Nobody else would understand why these four things are funny. That's one of my favourite parts of being us.",
-        photo: "",
-        audio: ""
-      },
-      {
-        name: "Our favourite foods",
-        color: "sand",
-        words: ["FOOD 01", "FOOD 02", "FOOD 03", "FOOD 04"],
-        note: "CUSTOMIZE THIS NOTE: One day we'll eat all of these together again — no screens, no time zones, and absolutely no sharing the last bite (unless you ask nicely).",
-        photo: "",
-        audio: ""
-      },
-      {
-        name: "Names only I call you",
-        color: "rose",
-        words: ["NICKNAME 01", "NICKNAME 02", "NICKNAME 03", "NICKNAME 04"],
-        note: "CUSTOMIZE THIS NOTE: Every version of your name is just another way of saying that you're my person.",
-        photo: "",
-        audio: ""
-      }
-    ];
+  heroKicker: "For my favorite person",
+  heroTitle:  "Today (26 big years ago) the world got you. Lucky world. Luckier me 🤍",
+  footerText: "I love you — Vani",
 
-    // Seven-question custom mini-game. Change prompt, options, correct index and feedback.
-    const DEEP_DIVE_QUESTIONS = [
-      { question: "What is one tiny thing that always makes me smile?", options: ["YOUR ANSWER A", "YOUR ANSWER B", "YOUR ANSWER C", "YOUR ANSWER D"], answer: 0, correct: "You pay attention to the little things. I love that about you." },
-      { question: "If we could teleport anywhere for a day, where would I choose?", options: ["PLACE A", "PLACE B", "PLACE C", "PLACE D"], answer: 1, correct: "Pack a bag. In my imagination, we're already there." },
-      { question: "Which of these is most likely to become our next inside joke?", options: ["OPTION A", "OPTION B", "OPTION C", "OPTION D"], answer: 2, correct: "Somehow we turn absolutely anything into a story." },
-      { question: "What's my ideal slow day with you?", options: ["OPTION A", "OPTION B", "OPTION C", "OPTION D"], answer: 0, correct: "The plan matters less than the person beside me." },
-      { question: "Which little ritual feels the most like us?", options: ["OPTION A", "OPTION B", "OPTION C", "OPTION D"], answer: 3, correct: "It's the ordinary things that become our favourite things." },
-      { question: "What am I most looking forward to doing together?", options: ["OPTION A", "OPTION B", "OPTION C", "OPTION D"], answer: 1, correct: "A future full of very normal days sounds extraordinary with you." },
-      { question: "What is the one answer I hope you never forget?", options: ["That you're loved", "That you're missed", "That I'm proud of you", "All of the above"], answer: 3, correct: "Correct. All of it. Every day. In every time zone." }
-    ];
+  // Countdown target, read in HIS device's local time.
+  countdownTo:    "2027-01-10T00:00:00",
+  countdownLabel: "Countdown to the biggest birthday hug.",
+  countdownDone:  "It's hug day!!!!!! 🤍",
 
-    // Voucher PNGs: replace image with the URL to your finished voucher design.
-    // If image is blank, the card displays the editable text design below.
-    const GIFTS = [
-      { title: "A date, my treat", subtitle: "ONE VERY GOOD DATE", description: "A date night planned entirely by me. You just have to show up.", code: "VOUCHER 01", image: "" },
-      { title: "Your choice adventure", subtitle: "ONE LITTLE ADVENTURE", description: "You choose the adventure; I'll bring the enthusiasm (and snacks).", code: "VOUCHER 02", image: "" },
-      { title: "A proper birthday hug", subtitle: "REDEEM IN PERSON", description: "One long, uninterrupted, no-countdown-needed birthday hug.", code: "VOUCHER 03", image: "" },
-      { title: "A surprise, just because", subtitle: "MYSTERY VOUCHER", description: "A surprise picked especially for you. No hints. No spoilers.", code: "VOUCHER 04", image: "" }
-    ];
+  /* ---------- LEVEL 1: four groups of four ---------- */
+  groups: [
+    { title: "A few of our favorite things", color: "#B5654F",
+      words: ["Popcorn", "Ramen", "Gamepigeon", "Magic"],
+      note:  "I want non tom-yum or caramel popcorn SO BAD",
+      photo: "",   // ✏️ photo URL
+      voice: "" }, // ✏️ voice note URL (.mp3 or .m4a)
+    { title: "Some of my qualities of yours", color: "#6F7F5C",
+      words: ["Ambitious", "Confident", "Kind-hearted", "Intelligent"],
+      note:  "You are all of this and so much more",
+      photo: "", voice: "" },
+    { title: "Words containing the word 'love' in any language", color: "#9C7A32",
+      words: ["Chai", "Lover", "Frisky", "Amorous"],
+      note:  "Ishq. Frisk. Same thing ok.",
+      photo: "", voice: "" },
+    { title: "Nicknames we have for each other", color: "#8A4A6B",
+      words: ["Butterfly", "Sweetheart", "S-Dawg", "Silly"],
+      note:  "I need a new one for you butterfly is so good.",
+      photo: "", voice: "" }
+  ],
 
-    // Newest first. Add hosted photo URLs to image. Keep the first item as "today".
-    const MEMORIES = [
-      { date: "JANUARY 10, 2027 · TODAY", title: "Another year of you", note: "CUSTOMIZE: Today is about celebrating the person you are, and how lucky I feel to love you. I wish I could be right there.", image: "" },
-      { date: "A MOMENT FROM THIS YEAR", title: "The little things lately", note: "CUSTOMIZE: A small, ordinary memory that somehow became one of my favourites.", image: "" },
-      { date: "A MOMENT BEFORE THAT", title: "One for the memory book", note: "CUSTOMIZE: Write a few lines about a trip, a call, a visit, or a moment you both still talk about.", image: "" },
-      { date: "THE BEGINNING · TWO YEARS AGO", title: "The day we met", note: "CUSTOMIZE: Two years ago, I had no idea that meeting you would become the beginning of so many of my favourite things.", image: "" }
-    ];
+  /* ---------- LEVEL 2: seven questions ----------
+     Typed answers. For each question list every answer you'll accept.
+     "points": 10 = most obvious ... 100 = the rarest, deepest answer.
+     1 point = 10 metres. "also" = other spellings that count.
+     The test answers below are: obvious, sweet, rare, secret            */
+  questions: [
+    { q: "Name a place we've been together", answers: [
+        { a: "Japan", also: ["San Francisco", "Guerneville", "Fresno"], points: 15 },
+        { a: "Fremont", also: ["San Mateo", "Chicago", "LA", "Las Vegas", "Tokyo", "Kyoto"], points: 30 },
+        { a: "Lake Tahoe", also: ["San Francisco", "Japan", "Guerneville", "Osaka", "Daly City", "Hiroshima", "Pacifica", "Sausolito"], points: 60 },
+        { a: "Jenner", also: ["Burlingame", "Palo Alto", "Truckee", "Mill Valley", "Point Reyes", "Hakone"], points: 85 },
+        { a: "Setouchi Sea", also: ["Setouchi"], points: 100 }
+    ]},
+    { q: "Name a kind of dog or cat we will NOT be owning (I would veto)", answers: [
+        { a: "Chihuahua", also: ["Bulldog", "Crusty white dog", "Boba"], points: 15 },
+        { a: "French Bulldog", also: ["Terrier", "Dachshund", "Schnauzer"], points: 30 },
+        { a: "Yorkie", also: ["Poodle", "Wiener Dog", "Yorkshire Terrier", "Pomeranian", "Miniature Schnauzer", "Husky"], points: 60 },
+        { a: "Hairless Cat", also: ["Rottweiler", "Sheepdog", "English Labrador", "Miniature Poodle"], points: 85 },
+        { a: "Egyptian Hairless Cat", also: [""], points: 100 }
+    ]},
+    { q: "Name a game you win more often than me", answers: [
+        { a: "Word Bites", also: ["Chess", "Filler"], points: 15 },
+        { a: "Krillion", also: ["8ball", "8 Ball", "Date Night", "Gamepigeon", "Ramen", "Kisses"], points: 30 },
+        { a: "Anagrams", also: ["Mini Golf", "Gamepigeon"], points: 60 },
+        { a: "Spelling Bee", also: ["Darts", "Four in a row", "Connect Four"], points: 85 },
+        { a: "Speed", also: [" "], points: 100 }
+    ]},
+    { q: "Name a show we've watched together", answers: [
+        { a: "New Girl", also: ["Ted Lasso"], points: 15 },
+        { a: "The figure skating one", also: ["Games", "Popcorn", "Date Night", "Gamepigeon", "Ramen", "Kisses"], points: 30 },
+        { a: "Good magic", also: ["Nutella", "Gamepigeon", "Cuddles", "Making out", "Sleep", "Movies", "Cafes", "Chess"], points: 60 },
+        { a: "Funny AF", also: ["Harry Potter", "New Girl", "Ted Lasso", "El Farolito", "Hot Chocolate", "Mochas", "Chai", "Creativity"], points: 85 },
+        { a: "Heated Rivalry", also: [""], points: 100 }
+    ]},
+    { q: "Name something that puts you in a good mood", answers: [
+        { a: "Vani", also: ["Me", "Hugs", "Boba"], points: 15 },
+        { a: "Beer", also: ["Games", "Popcorn", "Date Night", "Gamepigeon", "Ramen", "Kisses"], points: 30 },
+        { a: "Good magic", also: ["Nutella", "Gamepigeon", "Cuddles", "Making out", "Sleep", "Movies", "Cafes", "Chess"], points: 60 },
+        { a: "Sex", also: ["Harry Potter", "New Girl", "Ted Lasso", "El Farolito", "Hot Chocolate", "Mochas", "Chai", "Creativity"], points: 85 },
+        { a: "Blowjobs", also: ["Head"], points: 100 }
+    ]},
+    { q: "Name something that I want to do with you before your next birthday", answers: [
+        { a: "Hug", also: ["Kiss", "Sex", "Boba"], points: 15 },
+        { a: "Cuddle", also: ["Make out", "Eat popcorn", "Beach"], points: 30 },
+        { a: "Spoon", also: ["Become the undisputed game champion", "Beach", "Eat ramen", "Pottery", "Make something"], points: 60 },
+        { a: "Move to a new city", also: ["Travel internationally", "Travel domestically", "EDC", "Scrapbook", "Watch you perform", "Bite your bicep", "Prank you", "Go camping", "Snorkel"], points: 85 },
+        { a: "Eat you", also: ["Om nom nom"], points: 100 }
+    ]},
+    { q: "Name something Lexicon has named", answers: [
+        { a: "Swiffer", also: ["BlackBerry", "Febreze", "Dasani"], points: 15 },
+        { a: "Pentium", also: ["Sonos", "Impossible Burger", "Impossible Foods", "Azure", "PowerBook", "Power Book", "Outback", "Forester"], points: 30 },
+        { a: "Vercel", also: ["Lucid", "OnStar", "On Star", "CapCut", "Cap Cut", "Windsurf", "Codeium", "DeskJet", "Desk Jet", "InDesign", "Nvidia Shield", "Shield", "Embassy Suites"], points: 60 },
+        { a: "Turo", also: ["Braze", "Navan", "TripActions", "Cencora", "AmerisourceBergen", "Truvia", "Zima", "Humira", "Mi Campo", "Slates", "Vectiv", "FreeForm", "Free Form"], points: 85 },
+        { a: "Oxley", also: [], points: 100 }
+    ]},
+  ],
+  /* ✏️ To write your own, replace the whole "questions" block above with:
+  questions: [
+    { q: "Name a food I'd never share", answers: [
+        { a: "fries", also: ["french fries"], points: 10 },
+        { a: "mango sticky rice", also: ["mango rice"], points: 100 }
+    ]},
+    ...six more
+  ],
+  */
 
-    /* ============================================================
-       HERO: birthday emoji shower + countdown
-       ============================================================ */
-    const particleLayer = document.getElementById("particle-layer");
-    document.getElementById("birthday-button").addEventListener("click", () => {
-      const emojis = ["💗","💖","💕","❤️","🎈","🎉","✨","💘","🤍","🌸","🥂"];
-      const total = window.innerWidth < 640 ? 95 : 170;
-      for (let i = 0; i < total; i++) {
-        const particle = document.createElement("span");
-        particle.className = "particle";
-        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        particle.style.left = Math.random() * 100 + "vw";
-        particle.style.fontSize = (14 + Math.random() * 25) + "px";
-        particle.style.setProperty("--duration", (3.8 + Math.random() * 4.8) + "s");
-        particle.style.setProperty("--drift", (Math.random() * 260 - 130) + "px");
-        particle.style.setProperty("--spin", (Math.random() * 500 - 250) + "deg");
-        particle.style.animationDelay = (Math.random() * 1.6) + "s";
-        particleLayer.appendChild(particle);
-        particle.addEventListener("animationend", () => particle.remove(), { once:true });
-      }
-      document.getElementById("birthday-message").textContent = "A whole sky full of birthday love, coming your way. ♡";
-    });
+  /* ---------- GIFT VAULT: four tickets ----------
+     "png" is your voucher design. Best size: 1200 × 750 (8:5 ratio).     */
+  vouchers: [
+    { png: "", title: "The Urban Indian",    detail: "No one better steal that package" },
+    { png: "", title: "Cool Jacket",    detail: "Custom tailored suit AND jacket?? #Baller" },
+    { png: "", title: "20 million Hugs & Kisses",   detail: "Redeemable January 10" },
+    { png: "", title: "Surprise Gift",  detail: "You really thought I'd give it away?" }
+  ],
 
-    // Fixed target: January 10, 2027, at midnight in the viewer's local timezone.
-    const birthdayTarget = new Date(2027, 0, 10, 0, 0, 0).getTime();
-    function updateCountdown() {
-      let diff = Math.max(0, birthdayTarget - Date.now());
-      const days = Math.floor(diff / 86400000); diff %= 86400000;
-      const hours = Math.floor(diff / 3600000); diff %= 3600000;
-      const minutes = Math.floor(diff / 60000); diff %= 60000;
-      const seconds = Math.floor(diff / 1000);
-      document.getElementById("days").textContent = String(days).padStart(3, "0");
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  /* ---------- MEMORY LANE: newest first ---------- */
+  memories: [
+    { date: "Dec 11, 2026 · Your birthday!", title: "Another year of you. Old man.", photo: "",
+      note: "Dear Sanjeev, Couldn't give you a card from here, so I built you this instead." },
+    { date: "Nov 2026", title: "Au Revoir", photo: "",
+      note: "The start of an adventure but also a hard goodbye. Missing you so much every day." },
+    { date: "Oct 2026", title: "City of Angels", photo: "",
+      note: "One of my favorite trips we've taken so far. A perfect itinerary" },
+    { date: "Aug 2026", title: "Wedding Week!", photo: "",
+      note: "Ughhhhh seeing love makes me love you so much. Can't wait to attend more with you." },
+    { date: "May 2026", title: "Happy 1 year!", photo: "",
+      note: "The cutest escape to Guerneville it was so cutie pie. Ft. my favorite ever thrift store." },
+    { date: "Valentines 2026", title: "Who said romance was dead?", photo: "",
+      note: "Promise I didn't mean it when I said I hated Valentines oops" },
+    { date: "Dec 2025", title: "BIRTHDAY AGAIN", photo: "",
+      note: "You used to be so young and spry. Wow. The youthful age of 25." },
+    { date: "Nov 2025", title: "International Love", photo: "",
+      note: "Like pitbull said. Hehe I love you I love Japan so fun YAY can't wait for more." }, 
+    { date: "Oct 2025", title: "Baby's first Halloweekend", photo: "",
+      note: "HALLOWEEN YAY!! This year was a flop but last year was awesome. Also we previewed it with that costume party before guacfest." }, 
+    { date: "Aug 2025", title: "Vegas Baby", photo: "",
+      note: "It was so so fun seeing you perform!!! Also can you believe this was before you were full time? Insanity" }, 
+    { date: "June 2025", title: "Double Cross", photo: "",
+      note: "What a fun full day with you. Maybe the longest we had hung out IDK." }, 
+    { date: "May 2025", title: "GF + BF", photo: "",
+      note: "Congratulations you locked this commitment-phobe in. " }, 
+    { date: "March 2025", title: "St Pattys #1", photo: "",
+      note: "Crazy that you met so many of my friends on this day. I love these pics too." }, 
+    { date: "Jan 2025", title: "Secretly down bad", photo: "",
+      note: "I think from this moment (when I told you I hated Valentines) I was down bad. Can't believe you forgot Pacifica btw." },
+    { date: "Dec 2024", title: "BDAY AGAIN AGAIN", photo: "",
+      note: "AHHHHH WHAT STARTED IT ALL. Wish I had a picture from the first date, instead we have these ugly ones as our first ever photos. Can't believe you didn't even tell me it was your bday on our first date but I love you so glad we are not just friends." }
+  ]
+};
+/* ======================= end of customization ======================= */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Saved progress (so a refresh doesn't lock him out) ---------- */
+const KEY = 'birthday-site-v1';
+let save = { solved: [], scratched: [], best: 0 };
+try {
+  if (location.search.includes('reset')) localStorage.removeItem(KEY);
+  save = Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {});
+} catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+
+$('heroKicker').textContent = CONFIG.heroKicker;
+$('heroTitle').textContent  = CONFIG.heroTitle;
+$('countLabel').textContent = CONFIG.countdownLabel;
+$('footerText').textContent = CONFIG.footerText;
+
+/* ============ COUNTDOWN ============ */
+const target = new Date(CONFIG.countdownTo).getTime();
+function tick() {
+  const left = target - Date.now();
+  if (left <= 0) { $('countdown').innerHTML = `<p class="font-serif text-3xl text-rose">${esc(CONFIG.countdownDone)}</p>`; return; }
+  const parts = [['Days', left / 864e5], ['Hours', left / 36e5 % 24], ['Mins', left / 6e4 % 60], ['Secs', left / 1e3 % 60]];
+  $('countdown').innerHTML = parts.map(([label, v]) => `
+    <div class="w-[4.5rem] md:w-24 py-3 rounded-2xl bg-white/70 shadow-sm">
+      <div class="font-serif text-3xl md:text-5xl tabular-nums">${String(Math.floor(v)).padStart(2, '0')}</div>
+      <div class="text-[10px] uppercase tracking-widest text-rose">${label}</div>
+    </div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+
+/* ============ EMOJI SHOWER ============ */
+const pc = $('particles'), px = pc.getContext('2d');
+let bits = [], raining = false;
+const sprites = ['❤️','💖','💕','🎈','🎊','🎉','✨','🌸'].map(ch => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'); x.font = '48px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(ch, 32, 35); return c;
+});
+function sizeParticles() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  pc.width = innerWidth * d; pc.height = innerHeight * d; px.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener('resize', sizeParticles); sizeParticles();
+
+function shower(count) {
+  if (reduceMotion) count = Math.min(count, 30);
+  for (let i = 0; i < count; i++) bits.push({
+    img: sprites[Math.random() * sprites.length | 0],
+    x: Math.random() * innerWidth, y: -40 - Math.random() * innerHeight,
+    size: 18 + Math.random() * 28, vy: 90 + Math.random() * 150,
+    sway: 15 + Math.random() * 45, phase: Math.random() * 6.3, spin: (Math.random() - .5) * 2
+  });
+  if (!raining) { raining = true; let last = performance.now(); requestAnimationFrame(function frame(now) {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    px.clearRect(0, 0, innerWidth, innerHeight);
+    bits = bits.filter(p => p.y < innerHeight + 60);
+    for (const p of bits) {
+      p.y += p.vy * dt; p.phase += dt * 2;
+      px.save(); px.translate(p.x + Math.sin(p.phase) * p.sway, p.y);
+      px.rotate(Math.sin(p.phase * .7) * p.spin * .5);
+      px.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size);
+      px.restore();
     }
-    updateCountdown(); setInterval(updateCountdown, 1000);
+    if (bits.length) requestAnimationFrame(frame); else raining = false;
+  }); }
+}
+$('birthdayBtn').onclick = () => shower(220);
 
-    // Hero image helper: set a URL here if you prefer editing in one obvious place.
-    const HERO_PHOTO_URL = ""; // e.g. "https://your-site.com/photos/us.jpg"
-    if (HERO_PHOTO_URL) {
-      const hero = document.getElementById("hero-photo");
-      hero.src = HERO_PHOTO_URL; hero.classList.remove("hidden");
-      document.getElementById("hero-photo-placeholder").classList.add("hidden");
-    }
+/* ============ LEVEL 1: CONNECTIONS ============ */
+const groups = CONFIG.groups;
+let tiles = shuffle(groups.flatMap((g, gi) => g.words.map((w, wi) => ({ id: gi + '-' + wi, g: gi, w }))));
+let picked = new Set();
 
-    /* ============================================================
-       CONNECTIONS GAME
-       ============================================================ */
-    const grid = document.getElementById("connections-grid");
-    const selected = new Set();
-    const solved = new Set();
-    let tileDeck = [];
-    let mistakes = 4;
-    const colorClasses = {
-      sage: "bg-[#dfe8dc] border-[#c6d5c1] text-[#53644f]",
-      blush: "bg-[#f2e1df] border-[#e3c5c2] text-[#8e5359]",
-      sand: "bg-[#eee5d8] border-[#ded0bd] text-[#7a6853]",
-      rose: "bg-[#ead8d6] border-[#d8b9b6] text-[#875c5c]"
+function renderGrid() {
+  $('solved').innerHTML = '';
+  save.solved.forEach(gi => {
+    const g = groups[gi], b = document.createElement('button');
+    b.className = 'pop block w-full rounded-xl py-3 px-3 text-white';
+    b.style.background = g.color;
+    b.innerHTML = `<span class="block font-serif text-xl font-semibold">${esc(g.title)}</span><span class="block text-xs md:text-sm opacity-90">${g.words.map(esc).join(' · ')}</span>`;
+    b.onclick = () => openMemory(gi);
+    $('solved').appendChild(b);
+  });
+  $('grid').innerHTML = '';
+  tiles.filter(t => !save.solved.includes(t.g)).forEach(t => {
+    const b = document.createElement('button'), on = picked.has(t.id);
+    b.className = `tile h-[4.5rem] md:h-24 rounded-xl px-1 text-xs md:text-base font-semibold leading-tight break-words overflow-hidden ${on ? 'bg-wine text-white' : 'bg-blush hover:bg-[#EDD0CC]'}`;
+    b.textContent = t.w;
+    b.dataset.id = t.id;
+    b.setAttribute('aria-pressed', on);
+    b.onclick = () => {
+      if (picked.has(t.id)) picked.delete(t.id); else if (picked.size < 4) picked.add(t.id);
+      $('gameMsg').textContent = '';
+      renderGrid();
     };
+    $('grid').appendChild(b);
+  });
+  $('submitBtn').disabled = picked.size !== 4;
+  const done = save.solved.length === groups.length;
+  $('controls').hidden = done;
+  $('levelDone').hidden = !done;
+}
 
-    CONNECTION_GROUPS.forEach((group, groupIndex) => {
-      group.words.forEach((word, wordIndex) => tileDeck.push({ word, groupIndex, wordIndex }));
-    });
-    function shuffle(array) {
-      const copy = [...array];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+$('shuffleBtn').onclick = () => { shuffle(tiles); renderGrid(); };
+$('clearBtn').onclick = () => { picked.clear(); $('gameMsg').textContent = ''; renderGrid(); };
+$('submitBtn').onclick = () => {
+  const chosen = tiles.filter(t => picked.has(t.id));
+  const counts = groups.map((_, i) => chosen.filter(t => t.g === i).length);
+  const best = Math.max(...counts);
+  if (best === 4) {
+    const gi = counts.indexOf(4);
+    save.solved.push(gi); persist(); picked.clear();
+    $('gameMsg').textContent = '';
+    renderGrid(); unlock(); openMemory(gi);
+  } else {
+    $('gameMsg').textContent = best === 3 ? "So close… one away! 🥺" : "Not quite, my love. Try again.";
+    const g = $('grid'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+  }
+};
+
+function unlock() {
+  const open = CONFIG.testMode || save.solved.length === groups.length;
+  $('locked').hidden = !open;
+  renderDots();
+}
+
+/* ---------- Memory popup + voice note ---------- */
+const modal = $('memoryModal'), audio = $('audio'), playBtn = $('playBtn');
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function openMemory(gi) {
+  const g = groups[gi];
+  $('mTitle').textContent = g.title;
+  $('mNote').textContent = g.note;
+  setPhoto($('mPhoto'), g.photo, g.title);
+  $('audioBar').style.width = '0'; $('audioTime').textContent = g.voice ? '0:00' : 'Add voice note';
+  playBtn.disabled = !g.voice;
+  if (g.voice) audio.src = g.voice; else audio.removeAttribute('src');
+  modal.showModal(); modal.scrollTop = 0;
+}
+function setPhoto(box, url, alt) {
+  const empty = `<div class="text-center"><i class="fa-regular fa-image text-3xl"></i><p class="text-xs mt-2">Your photo here</p></div>`;
+  if (!url) { box.innerHTML = empty; return; }
+  const img = new Image();
+  img.className = 'w-full h-full object-cover'; img.alt = alt;
+  img.onerror = () => box.innerHTML = empty;
+  img.src = url;
+  box.replaceChildren(img);
+}
+playBtn.onclick = () => audio.paused ? audio.play().catch(() => $('audioTime').textContent = 'Can’t play') : audio.pause();
+audio.onplay  = () => playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+audio.onpause = () => playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+audio.ontimeupdate = () => {
+  $('audioTime').textContent = fmt(audio.currentTime);
+  if (audio.duration) $('audioBar').style.width = (audio.currentTime / audio.duration * 100) + '%';
+};
+audio.onerror = () => { if (audio.getAttribute('src')) { playBtn.disabled = true; $('audioTime').textContent = 'File not found'; } };
+$('mClose').onclick = () => modal.close();
+modal.addEventListener('close', () => {
+  audio.pause();
+  if (save.solved.length === groups.length) { shower(90); $('levelDone').scrollIntoView({ block: 'center' }); }
+});
+
+/* ============ LEVEL 2: DEEP DIVE ============ */
+const LIMIT = 25000;
+const TIERS = [ // [minimum points, name, icon]
+  [100, 'One in a million', '💎'], [85, 'Abyss deep', '🐙'], [60, 'Deep water', '🐋'],
+  [30, 'Reef level', '🐠'], [1, 'Splashing around', '🦐'], [0, 'Washed ashore', '🐚']
+];
+const dm = $('diveModal');
+let qi = 0, score = 0, log = [], deadline = 0, timer = null, answering = false;
+
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^\p{L}\p{M}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim().replace(/^(the|a|an) /, '');
+
+function showStage(id) { ['dPlay','dResult','dEnd'].forEach(s => $(s).hidden = s !== id); }
+function paintDepth() {
+  $('dDepth').textContent = `🌊 ${score * 10} m`;
+  const t = Math.min(score / 500, 1), a = [20, 80, 107], b = [6, 14, 36];
+  dm.style.backgroundColor = `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+}
+function startDive() {
+  qi = 0; score = 0; log = [];
+  if (!dm.open) dm.showModal();
+  ask();
+}
+function ask() {
+  clearInterval(timer);
+  showStage('dPlay'); paintDepth(); answering = true;
+  $('dCount').textContent = `Question ${qi + 1} of ${CONFIG.questions.length}`;
+  $('dQ').textContent = CONFIG.questions[qi].q;
+  $('dInput').value = ''; $('dMsg').textContent = '';
+  $('dInput').focus();
+  deadline = Date.now() + LIMIT;
+  const step = () => {
+    const left = Math.max(0, deadline - Date.now());
+    $('dTimer').style.width = (left / LIMIT * 100) + '%';
+    $('dSecs').textContent = Math.ceil(left / 1000) + 's';
+    if (!left) answer(null, "Time's up");
+  };
+  step(); timer = setInterval(step, 100);
+}
+function answer(hit, why) {
+  if (!answering) return;
+  answering = false; clearInterval(timer);
+  const pts = hit ? hit.points : 0;
+  score += pts;
+  const [, tier, icon] = TIERS.find(t => pts >= t[0]);
+  log.push({ n: qi + 1, text: hit ? hit.a : '—', pts, icon });
+  showStage('dResult'); paintDepth();
+  $('rIcon').textContent = icon;
+  $('rTier').textContent = hit ? tier : why;
+  $('rText').textContent = hit ? `“${hit.a}” takes you ${pts * 10} m deeper.` : 'No depth this time.';
+  $('dNext').textContent = qi === CONFIG.questions.length - 1 ? 'See my depth' : 'Descend';
+  $('dNext').focus();
+}
+$('dForm').onsubmit = e => {
+  e.preventDefault();
+  const typed = norm($('dInput').value);
+  if (!typed || !answering) return;
+  const hit = CONFIG.questions[qi].answers.find(x => [x.a, ...(x.also || [])].some(v => norm(v) === typed));
+  if (hit) answer(hit);
+  else { // wrong answers can be retried until the clock runs out
+    $('dMsg').textContent = "Hmm, that one doesn't count. Try another!";
+    const f = $('dForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    $('dInput').select();
+  }
+};
+$('dPass').onclick = () => answer(null, 'Skipped');
+$('dNext').onclick = () => { qi++; qi < CONFIG.questions.length ? ask() : finish(); };
+function finish() {
+  showStage('dEnd');
+  $('dCount').textContent = 'Dive complete';
+  const max = CONFIG.questions.reduce((s, q) => s + Math.max(...q.answers.map(a => a.points)), 0);
+  const r = score / max;
+  $('eDepth').textContent = `${score * 10} m`;
+  $('eMsg').textContent = r >= .75 ? "You know me better than the ocean knows itself."
+    : r >= .4 ? "Pretty deep. I'm impressed (and a little flattered)."
+    : "Still in the shallows. We clearly need more late-night calls.";
+  $('eList').innerHTML = log.map(l => `<li class="flex justify-between gap-3 bg-white/10 rounded-xl px-4 py-2"><span>${l.icon} Q${l.n}: ${esc(l.text)}</span><span>+${l.pts * 10} m</span></li>`).join('');
+  save.best = Math.max(save.best, score); persist(); showBest();
+  if (r >= .75) shower(100);
+}
+function showBest() { $('bestDepth').textContent = save.best ? `Your deepest dive: ${save.best * 10} m` : ''; }
+$('diveBtn').onclick = startDive;
+$('eAgain').onclick = startDive;
+$('eDone').onclick = () => { dm.close(); $('vault').scrollIntoView(); };
+$('dClose').onclick = () => dm.close();
+dm.addEventListener('close', () => { clearInterval(timer); answering = false; });
+
+/* ============ SCRATCH-OFF TICKETS ============ */
+CONFIG.vouchers.forEach((v, i) => {
+  const card = document.createElement('div');
+  card.className = 'relative aspect-[8/5] rounded-2xl overflow-hidden shadow-lg bg-cream select-none';
+  card.innerHTML = `
+    <div class="prize absolute inset-0 invisible">
+      <div class="absolute inset-3 border-2 border-dashed border-gold rounded-xl flex flex-col items-center justify-center p-3">
+        <span class="text-3xl">🎁</span>
+        <p class="font-serif text-2xl md:text-3xl font-semibold mt-1">${esc(v.title)}</p>
+        <p class="text-xs md:text-sm text-wine/70">${esc(v.detail)}</p>
+      </div>
+    </div>
+    <canvas class="scratch absolute inset-0 w-full h-full" aria-label="Scratch ticket ${i + 1}"></canvas>`;
+  $('tickets').appendChild(card);
+
+  const prize = card.querySelector('.prize'), cv = card.querySelector('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  if (v.png) { // ✏️ your PNG replaces the placeholder design
+    const img = new Image();
+    img.className = 'absolute inset-0 w-full h-full object-contain bg-cream'; img.alt = v.title;
+    img.onload = () => prize.appendChild(img);
+    img.src = v.png;
+  }
+
+  let done = save.scratched.includes(i), down = false, last = null, touched = false, moves = 0;
+
+  function foil() {
+    const w = card.clientWidth, h = card.clientHeight;
+    if (!w || done) return;              // section still hidden, or already revealed
+    let keep = null;
+    if (touched) { keep = document.createElement('canvas'); keep.width = cv.width; keep.height = cv.height; keep.getContext('2d').drawImage(cv, 0, 0); }
+    cv.width = w; cv.height = h;
+    cx.globalCompositeOperation = 'source-over';
+    if (keep) cx.drawImage(keep, 0, 0, w, h);
+    else {
+      const g = cx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#C7A9A6'); g.addColorStop(.5, '#E4CFC4'); g.addColorStop(1, '#B89895');
+      cx.fillStyle = g; cx.fillRect(0, 0, w, h);
+      for (let n = 0; n < w * h / 40; n++) {   // matte grain
+        cx.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.18)' : 'rgba(74,36,49,.10)';
+        cx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
       }
-      return copy;
+      cx.fillStyle = '#4A2431'; cx.textAlign = 'center';
+      cx.font = '600 26px "Cormorant Garamond", Georgia, serif';
+      cx.fillText(`Ticket No. ${i + 1}`, w / 2, h / 2 - 4);
+      cx.font = '500 11px Inter, sans-serif';
+      cx.fillText('SCRATCH TO REVEAL', w / 2, h / 2 + 20);
     }
-    function renderGrid() {
-      grid.innerHTML = "";
-      tileDeck.forEach((tile) => {
-        const button = document.createElement("button");
-        button.className = "tile" + (selected.has(tile.word) ? " selected" : "");
-        button.textContent = tile.word;
-        button.disabled = solved.has(tile.groupIndex);
-        if (solved.has(tile.groupIndex)) button.classList.add("solved");
-        button.setAttribute("aria-pressed", selected.has(tile.word) ? "true" : "false");
-        button.addEventListener("click", () => {
-          if (solved.has(tile.groupIndex)) return;
-          if (selected.has(tile.word)) selected.delete(tile.word);
-          else if (selected.size < 4) selected.add(tile.word);
-          renderGrid();
-          document.getElementById("submit-tiles").disabled = selected.size !== 4;
-          document.getElementById("connections-feedback").textContent = selected.size === 4 ? "Ready? Lock in your connection." : `${selected.size} of 4 selected.`;
-        });
-        grid.appendChild(button);
-      });
+    prize.classList.remove('invisible');
+  }
+  function reveal() {
+    done = true; prize.classList.remove('invisible');
+    cv.style.opacity = '0'; cv.style.pointerEvents = 'none';
+  }
+  function scratch(e) {
+    const r = cv.getBoundingClientRect();
+    const p = { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height };
+    cx.globalCompositeOperation = 'destination-out';
+    cx.lineWidth = Math.max(32, cv.width * .11); cx.lineCap = cx.lineJoin = 'round';
+    cx.beginPath(); cx.moveTo((last || p).x, (last || p).y); cx.lineTo(p.x + .1, p.y); cx.stroke();
+    last = p; touched = true;
+    if (++moves % 8 === 0) check();
+  }
+  function check() {
+    if (done) return;
+    const d = cx.getImageData(0, 0, cv.width, cv.height).data;
+    let clear = 0, total = 0;
+    for (let k = 3; k < d.length; k += 64) { total++; if (d[k] < 40) clear++; }
+    if (clear / total > .55) {           // reveals fully once 55% is scratched
+      reveal(); save.scratched.push(i); persist(); shower(60);
     }
-    function renderSolved() {
-      const host = document.getElementById("solved-groups");
-      host.innerHTML = "";
-      CONNECTION_GROUPS.forEach((group, i) => {
-        if (!solved.has(i)) return;
-        const row = document.createElement("div");
-        row.className = `rounded-xl border px-4 py-3 text-center ${colorClasses[group.color] || colorClasses.sage}`;
-        row.innerHTML = `<p class="text-[.61rem] uppercase tracking-[.16em] font-bold mb-1">${escapeHtml(group.name)}</p><p class="text-xs font-semibold">${group.words.map(escapeHtml).join(" · ")}</p>`;
-        host.appendChild(row);
-      });
-    }
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
-    }
-    function openConnectionModal(group) {
-      document.getElementById("connection-modal-title").textContent = group.name;
-      document.getElementById("connection-modal-note").textContent = group.note;
-      const photoHost = document.getElementById("connection-modal-photo");
-      photoHost.innerHTML = "";
-      if (group.photo) {
-        const img = document.createElement("img"); img.src = group.photo; img.alt = "A memory from this category"; photoHost.appendChild(img);
-      } else {
-        photoHost.innerHTML = '<div class="text-center p-4"><i class="fa-regular fa-image text-2xl mb-2"></i><p class="text-xs">Add a photo URL in CONNECTION_GROUPS</p></div>';
-      }
-      const audio = document.getElementById("connection-audio");
-      const audioPlaceholder = document.getElementById("connection-audio-placeholder");
-      if (group.audio) { audio.src = group.audio; audio.classList.remove("hidden"); audioPlaceholder.classList.add("hidden"); }
-      else { audio.removeAttribute("src"); audio.classList.add("hidden"); audioPlaceholder.classList.remove("hidden"); }
-      showModal("connection-modal");
-    }
-    document.getElementById("submit-tiles").addEventListener("click", () => {
-      if (selected.size !== 4) return;
-      const chosen = tileDeck.filter(t => selected.has(t.word));
-      const groupIds = new Set(chosen.map(t => t.groupIndex));
-      if (groupIds.size === 1) {
-        const groupIndex = [...groupIds][0];
-        if (!solved.has(groupIndex)) {
-          solved.add(groupIndex);
-          const group = CONNECTION_GROUPS[groupIndex];
-          selected.clear(); renderSolved(); renderGrid();
-          document.getElementById("submit-tiles").disabled = true;
-          document.getElementById("connections-feedback").textContent = "That's a match. A little note, just for you…";
-          openConnectionModal(group);
-          if (solved.size === CONNECTION_GROUPS.length) {
-            document.getElementById("level-one-banner").classList.remove("hidden");
-            document.getElementById("connections-feedback").textContent = "You found every connection.";
-          }
-        }
-      } else {
-        mistakes--;
-        document.getElementById("mistakes").textContent = `Mistakes remaining: ${mistakes}`;
-        document.getElementById("connections-feedback").textContent = mistakes > 0 ? "Not quite — try another connection." : "No more mistakes. Take your time; the tiles are still here.";
-        grid.querySelectorAll(".tile").forEach(tile => { if (selected.has(tile.textContent)) { tile.classList.add("shake"); setTimeout(() => tile.classList.remove("shake"), 350); } });
-        selected.clear(); renderGrid(); document.getElementById("submit-tiles").disabled = true;
-        if (mistakes <= 0) document.getElementById("mistakes").textContent = "Keep playing · no more penalties";
-      }
-    });
-    document.getElementById("shuffle-tiles").addEventListener("click", () => { tileDeck = shuffle(tileDeck); selected.clear(); renderGrid(); document.getElementById("submit-tiles").disabled = true; });
-    document.getElementById("deselect-tiles").addEventListener("click", () => { selected.clear(); renderGrid(); document.getElementById("submit-tiles").disabled = true; document.getElementById("connections-feedback").textContent = "Selection cleared."; });
-    tileDeck = shuffle(tileDeck); renderGrid();
+  }
+  cv.addEventListener('pointerdown', e => { down = true; last = null; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener('pointermove', e => { if (down) scratch(e); });
+  ['pointerup','pointercancel'].forEach(n => cv.addEventListener(n, () => { if (down) { down = false; check(); } }));
 
-    /* ============================================================
-       MODAL HELPERS
-       ============================================================ */
-    function showModal(id) { document.getElementById(id).classList.add("open"); document.body.classList.add("modal-open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); document.body.classList.remove("modal-open"); const audio = document.getElementById("connection-audio"); audio.pause(); }
-    document.querySelectorAll(".modal-close").forEach(button => button.addEventListener("click", () => closeModal("connection-modal")));
-    document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); }));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id)); });
+  if (done) reveal();
+  new ResizeObserver(foil).observe(card);
+});
 
-    /* ============================================================
-       SEVEN-QUESTION DEEP DIVE
-       This is an original question-and-answer flow with a depth meter.
-       ============================================================ */
-    let deepIndex = 0;
-    let deepScore = 0;
-    const intro = document.getElementById("deep-dive-intro");
-    const game = document.getElementById("deep-dive-game");
-    const result = document.getElementById("deep-dive-result");
-    function startDeepDive() {
-      deepIndex = 0; deepScore = 0;
-      intro.classList.add("hidden"); result.classList.add("hidden"); game.classList.remove("hidden");
-      renderDeepQuestion();
-    }
-    function renderDeepQuestion() {
-      const q = DEEP_DIVE_QUESTIONS[deepIndex];
-      document.getElementById("question-count").textContent = `Question ${deepIndex + 1} of ${DEEP_DIVE_QUESTIONS.length}`;
-      document.getElementById("depth-label").textContent = `Depth: ${deepIndex * 100} m`;
-      document.getElementById("deep-progress").style.width = `${(deepIndex / DEEP_DIVE_QUESTIONS.length) * 100}%`;
-      document.getElementById("deep-question").textContent = q.question;
-      document.getElementById("deep-feedback").textContent = "";
-      const options = document.getElementById("deep-options"); options.innerHTML = "";
-      q.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.className = "answer-option";
-        button.textContent = option;
-        button.addEventListener("click", () => {
-          if (index === q.answer) deepScore++;
-          options.querySelectorAll("button").forEach(b => b.disabled = true);
-          document.getElementById("deep-feedback").textContent = q.correct || (index === q.answer ? "You know me so well. ♡" : "A good guess — I love that you tried. ♡");
-          const next = document.createElement("button");
-          next.className = "soft-button mt-5";
-          next.innerHTML = deepIndex === DEEP_DIVE_QUESTIONS.length - 1 ? 'See what’s at the bottom <i class="fa-solid fa-heart"></i>' : 'Next question <i class="fa-solid fa-arrow-right"></i>';
-          next.addEventListener("click", () => {
-            deepIndex++;
-            if (deepIndex >= DEEP_DIVE_QUESTIONS.length) finishDeepDive();
-            else renderDeepQuestion();
-          });
-          options.appendChild(next);
-        }, { once:true });
-        options.appendChild(button);
-      });
-    }
-    function finishDeepDive() {
-      game.classList.add("hidden"); result.classList.remove("hidden");
-      document.getElementById("deep-progress").style.width = "100%";
-      document.getElementById("deep-result-copy").textContent = `You got ${deepScore} out of ${DEEP_DIVE_QUESTIONS.length} of my secret answers. But the real answer is easy: I choose you, every time.`;
-    }
-    document.getElementById("start-deep-dive").addEventListener("click", startDeepDive);
-    document.getElementById("replay-deep-dive").addEventListener("click", startDeepDive);
+/* ============ MEMORY LANE ============ */
+const fade = new IntersectionObserver(es => es.forEach(e => e.target.querySelector('.memory').classList.toggle('in', e.isIntersecting)),
+  { rootMargin: '-8% 0px -8% 0px' });
+CONFIG.memories.forEach((m, i) => {
+  const li = document.createElement('li'), right = i % 2;
+  li.className = 'relative pl-10 md:pl-0';
+  li.innerHTML = `
+    <span class="absolute left-3 md:left-1/2 top-6 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-rose ring-4 ring-blush"></span>
+    <article class="memory ${right ? 'right md:ml-auto' : ''} md:w-[45%]">
+      <div class="ph aspect-[4/3] rounded-2xl overflow-hidden bg-blush grid place-items-center text-rose shadow-md"></div>
+      <p class="mt-4 uppercase tracking-[.2em] text-xs text-rose">${esc(m.date)}</p>
+      <h3 class="font-serif text-3xl font-semibold mt-1">${esc(m.title)}</h3>
+      <p class="font-serif italic text-xl text-wine/80 mt-2 leading-relaxed">${esc(m.note)}</p>
+    </article>`;
+  setPhoto(li.querySelector('.ph'), m.photo, m.title);
+  $('timeline').appendChild(li);
+  fade.observe(li);                      // observe the unshifted wrapper to avoid flicker
+});
 
-    /* ============================================================
-       SCRATCH TICKETS — Canvas foil with destination-out scratching
-       ============================================================ */
-    const giftGrid = document.getElementById("gift-grid");
-    GIFTS.forEach((gift, index) => {
-      const card = document.createElement("article");
-      card.className = "gift-card";
-      const imageContent = gift.image
-        ? `<img src="${escapeHtml(gift.image)}" alt="${escapeHtml(gift.title)} voucher" class="absolute inset-0 w-full h-full object-contain bg-[#fffaf6] p-3">`
-        : `<div class="gift-art"><p class="eyebrow">${escapeHtml(gift.subtitle)}</p><div class="serif text-3xl text-[#6e5851] mt-4">${escapeHtml(gift.title)}</div><p class="text-xs text-[#8d7e73] leading-6 max-w-[220px] mt-3">${escapeHtml(gift.description)}</p><div class="mt-5 border-t border-[#e8dcd2] pt-3 text-[.58rem] tracking-[.2em] text-[#b18a81]">${escapeHtml(gift.code)}</div></div>`;
-      card.innerHTML = `${imageContent}<canvas class="scratch-canvas" aria-label="Scratch to reveal ${escapeHtml(gift.title)}"></canvas><p class="scratch-hint"><i class="fa-solid fa-hand-pointer mr-1"></i> Scratch to reveal</p>`;
-      giftGrid.appendChild(card);
-      setupScratchCard(card, index);
-    });
+const once = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => once.observe(el));
 
-    function setupScratchCard(card, index) {
-      const canvas = card.querySelector("canvas");
-      const ctx = canvas.getContext("2d", { willReadFrequently:true });
-      let drawing = false, scratched = false, lastCheck = 0;
-      function resizeCanvas() {
-        const rect = card.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        canvas.style.width = rect.width + "px";
-        canvas.style.height = rect.height + "px";
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const w = rect.width, h = rect.height;
-        const gradient = ctx.createLinearGradient(0, 0, w, h);
-        gradient.addColorStop(0, "#d9d7d2"); gradient.addColorStop(.22, "#f5f2ed"); gradient.addColorStop(.48, "#c9c7c2"); gradient.addColorStop(.72, "#eeeae4"); gradient.addColorStop(1, "#c6c3be");
-        ctx.globalCompositeOperation = "source-over";
-        ctx.fillStyle = gradient; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = "rgba(255,255,255,.22)";
-        for (let i = 0; i < 16; i++) { ctx.fillRect(Math.random()*w, Math.random()*h, 1.2, h); }
-        ctx.fillStyle = "#77716b"; ctx.textAlign = "center";
-        ctx.font = "600 11px 'DM Sans', sans-serif"; ctx.letterSpacing = "3px";
-        ctx.fillText("A LITTLE SURPRISE", w/2, h/2 - 7);
-        ctx.font = "24px Georgia"; ctx.fillText("✧", w/2, h/2 + 28);
-        ctx.globalCompositeOperation = "destination-out";
-      }
-      function point(e) {
-        const rect = canvas.getBoundingClientRect();
-        const source = e.touches ? e.touches[0] : e;
-        return { x: source.clientX - rect.left, y: source.clientY - rect.top };
-      }
-      function scratch(e) {
-        if (!drawing || scratched) return;
-        if (e.cancelable) e.preventDefault();
-        const p = point(e);
-        ctx.beginPath(); ctx.arc(p.x, p.y, 19, 0, Math.PI*2); ctx.fill();
-        const now = Date.now();
-        if (now - lastCheck > 450) { lastCheck = now; checkReveal(); }
-      }
-      function checkReveal() {
-        const w = canvas.width, h = canvas.height;
-        const pixels = ctx.getImageData(0, 0, w, h).data;
-        let transparent = 0, total = 0;
-        for (let i = 3; i < pixels.length; i += 4 * 12) { total++; if (pixels[i] < 80) transparent++; }
-        if (total && transparent / total > .48) {
-          scratched = true; card.classList.add("revealed");
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-      }
-      canvas.addEventListener("pointerdown", e => { drawing = true; canvas.setPointerCapture(e.pointerId); scratch(e); });
-      canvas.addEventListener("pointermove", scratch);
-      canvas.addEventListener("pointerup", () => { drawing = false; checkReveal(); });
-      canvas.addEventListener("pointercancel", () => drawing = false);
-      // Canvas is drawn after the card has entered layout, so its dimensions are accurate.
-      requestAnimationFrame(resizeCanvas);
-      window.addEventListener("resize", () => { if (!scratched) resizeCanvas(); });
-    }
+/* ============ SIDE DOTS ============ */
+function renderDots() {
+  const names = { hero:'Birthday', connections:'Level 1', dive:'Level 2', vault:'Gifts', memories:'Memories' };
+  $('dots').innerHTML = Object.entries(names).map(([id, name], i) => {
+    const lock = $('locked').hidden && i > 1;
+    return lock
+      ? `<span title="${name} (locked)" class="w-3 h-3 grid place-items-center text-[9px] text-wine/40"><i class="fa-solid fa-lock"></i></span>`
+      : `<a href="#${id}" title="${name}" aria-label="${name}" class="w-3 h-3 rounded-full bg-rose/60 ring-1 ring-white hover:scale-150 transition"></a>`;
+  }).join('');
+}
 
-    /* ============================================================
-       REVERSE TIMELINE — scroll reveal in newest-to-oldest order
-       ============================================================ */
-    const timeline = document.getElementById("timeline");
-    MEMORIES.forEach((memory, index) => {
-      const item = document.createElement("article");
-      item.className = "timeline-item";
-      const photo = memory.image
-        ? `<img src="${escapeHtml(memory.image)}" alt="${escapeHtml(memory.title)}">`
-        : `<div class="w-full h-full grid place-items-center text-[#a9857b]"><div class="text-center"><i class="fa-regular fa-image text-3xl mb-3"></i><p class="text-[.62rem] tracking-[.16em] uppercase">Add memory photo ${index + 1}</p></div></div>`;
-      item.innerHTML = `<span class="timeline-dot"></span><div class="timeline-photo">${photo}</div><p class="eyebrow mt-5">${escapeHtml(memory.date)}</p><h3 class="serif text-3xl text-[#594d47] mt-2">${escapeHtml(memory.title)}</h3><p class="timeline-note mt-3">${escapeHtml(memory.note)}</p>`;
-      timeline.appendChild(item);
-    });
+$('resetBtn').onclick = () => {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  scrollTo(0, 0); location.reload();
+};
 
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-        else entry.target.classList.remove("visible"); // fade back out as it leaves view
-      });
-    }, { threshold:0.16, rootMargin:"0px 0px -8% 0px" });
-    document.querySelectorAll(".timeline-item").forEach(item => revealObserver.observe(item));
-    const fadeObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add("visible");
-    }), { threshold:.12 });
-    document.querySelectorAll(".fade-up").forEach(item => fadeObserver.observe(item));
-
-    /* ============================================================
-       MOBILE NAV + ACTIVE SECTION LINK
-       ============================================================ */
-    const mobileMenu = document.getElementById("mobile-menu");
-    document.getElementById("mobile-menu-button").addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
-    mobileMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => mobileMenu.classList.add("hidden")));
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
-        }
-      });
-    }, { rootMargin:"-35% 0px -55% 0px" });
-    document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
-  </script>
+renderGrid(); unlock(); showBest();
+</script>
 </body>
 </html>
